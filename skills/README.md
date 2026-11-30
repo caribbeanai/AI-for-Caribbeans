@@ -22,10 +22,24 @@ Place a skill folder inside your project's `.claude/skills/` directory, or under
 
 For now, treat these as documentation. They become invokable once you copy them into the right place.
 
+## Business and responsible AI workflows
+
+These six original skills provide guided workflows and worked teaching examples. They do not grant tool permissions or run background tasks. Read the SKILL.md and copy the complete skill folder to a compatible skills directory. Check the host application's current installation instructions. Examples are not observed business results.
+
+- [Kill My Startup](kill-my-startup/SKILL.md) · [Worked example](kill-my-startup/references/example.md)
+- [Survive AI Disruption](survive-ai-disruption/SKILL.md) · [Worked example](survive-ai-disruption/references/example.md)
+- [Practise AI Fluency](practise-ai-fluency/SKILL.md) · [Worked example](practise-ai-fluency/references/example.md)
+- [Lead Caribbean and Latin American Ventures](lead-caribbean-latin-american-ventures/SKILL.md) · [Worked example](lead-caribbean-latin-american-ventures/references/example.md)
+- [Check AI Alignment](check-ai-alignment/SKILL.md) · [Worked example](check-ai-alignment/references/example.md)
+- [Manage AI Risk](manage-ai-risk/SKILL.md) · [Worked example](manage-ai-risk/references/example.md)
+
+### Attribution and reuse
+Created for Adrian Dunkley, President of the Caribbean AI Association, with AI assistance. Original workflow text is covered by this repository's MIT licence. Referenced frameworks retain their own attribution and terms. The four-D practice workflow credits Rick Dakan, Joseph Feller and Anthropic. The risk workflow links to NIST's voluntary guidance; neither package confers certification.
+
 ## Using the four companion skills
 
 Copy the entire chosen folder, including its supporting Markdown files, diagram source and licence. Start with `input-template.md`; the worked example shows a complete synthetic case. `checks-and-tests.md` describes what to check and supplies proposed behavioural tests. Review the instructions before use and keep confidential information out of tools you have not authorised to receive it.
 
-Without installing a skill, open its `SKILL.md` and supporting files and use them as a manual workflow or provide the relevant text to your assistant. A folder’s presence here does not mean it is installed, that its model behaviour has been tested, or that it has permission to send messages, spend money or deploy changes.
+Without installing a skill, open its `SKILL.md` and supporting files and use them as a manual workflow or provide the relevant text to your assistant. A folder's presence here does not mean it is installed, that its model behaviour has been tested, or that it has permission to send messages, spend money or deploy changes.
 
 Each new companion folder includes the MIT licence and a provenance-and-limits file. Related books and external links retain their own rights. These four folders do not include third-party course material or a course assessment.

@@ -1,0 +1,144 @@
+\chapter{\B{Inference under local constraints}{Inferencia con restricciones locales}}
+\label{ch:inference}
+
+\B{You run the packing desk at a cooperative on Carriacou. A driver is waiting for the list of crates on a phone. The connection drops and only the first line of the assistant's message comes through. That line says hello. The driver still needs the order number and the date.
+
+You decide what the phone shows first and when staff switch to an approved paper list. The person who packed the crates signs the count. Try two versions. One gives the order number and date first. The other opens with a greeting. Judge each one by what the driver sees before the connection drops.}
+{Estás a cargo de la mesa de empaque de una cooperativa de Carriacou. Un conductor espera la lista de cajas en el teléfono. Se cae la conexión y solo llega la primera línea del mensaje del asistente. Esa línea es un saludo. Al conductor todavía le faltan el número de pedido y la fecha.
+
+Tú decides qué muestra primero el teléfono y cuándo el personal pasa a la lista en papel aprobada. Quien empacó las cajas firma el conteo. Prueba dos versiones. Una da primero el número de pedido y la fecha. La otra empieza con un saludo. Juzga cada una por lo que ve el conductor antes de que se caiga la conexión.}
+
+\section{\B{Separate prefill from decoding}{Separa el procesamiento inicial de la decodificación}}
+
+\B{When you ask a trained model to answer a new request, you are using it for \term{inference}. First the model reads the prompt. This step is called \term{prefill}. It gets the scores it needs to pick the first piece of the reply. The next step is \term{decoding}. The model picks a piece, adds it to what it has written and uses that text to pick the next one.
+
+The model can save some of its work as it goes. It keeps the keys and values from Chapter~\ref{ch:tokens} in a store called a \term{cache}. A new piece can still look back at the old keys. Keeping them saves the work of making the old lists all over again \citep{xiao,paged}.}
+{Cuando le pides a un modelo entrenado que conteste una solicitud nueva, lo usas para la \term{inferencia}. Primero lee la instrucción. Es el \term{procesamiento inicial}, o \emph{prefill}. Obtiene las puntuaciones que necesita para elegir la primera pieza de la respuesta. El siguiente paso es la \term{decodificación}. El modelo elige una pieza, la añade a lo que escribió y usa ese texto para elegir otra.
+
+El modelo puede guardar parte de su trabajo mientras escribe. Conserva las claves y los valores del capítulo~\ref{ch:tokens} en un espacio llamado \term{caché}. Una pieza nueva aún puede mirar las claves anteriores. Guardarlas ahorra el trabajo de volver a hacer esas listas \citep{xiao,paged}.}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[mainarr] (0,-.4)--(13.5,-.4) node[right,tag]{\B{Time}{Tiempo}};
+\draw[draw=navy,fill=softblue] (0,0) rectangle (5,1.08);
+\node[tag] at (2.5,.54){\B{Queue, network and prefill}{Cola, red y procesamiento inicial}};
+\draw[dashed,navy] (5,-.45)--(5,1.45);
+\node[tag,anchor=south] at (5,1.45){\B{First output token}{Primer token de salida}};
+\foreach \x/\name in {5/2,7/3,9/4,11/5}{
+ \draw[draw=navy,fill=softgold] (\x,0) rectangle ++(2,1.08);
+ \node[tag] at (\x+1,.54){\B{Token}{Token} \name};
+}
+\end{tikzpicture}
+\caption{\B{Time to first token includes work before the first output arrives. Inter-token delays describe subsequent delivery. This timeline shows stages, with no measured time scale.}{El tiempo hasta el primer token incluye el trabajo previo a su llegada. Las demoras entre tokens describen la entrega posterior. La cronología muestra etapas sin una escala de tiempos medidos.}}
+\label{fig:ttft}
+\end{figure}
+
+\B{Start a timer when the driver asks for the list. Keep it running. Record when the first token arrives and again when the complete list arrives. To estimate the wait, add the time to the first token and the time for all the tokens that follow.
+
+Let \(t_{\mathrm{first}}\) be the time to the first token. \(m\) is the total number of tokens in the reply and \(r\) is the rate for the later pieces in tokens per second. This estimate uses \(m\ge1\) and \(r>0\).}
+{Pon un cronómetro cuando el conductor pida la lista. Déjalo correr. Anota cuándo llega el primer token y cuándo llega la lista completa. Para calcular la espera, suma el tiempo hasta el primer token y el tiempo de los que llegan después.
+
+Sea \(t_{\mathrm{first}}\) el tiempo hasta el primer token. \(m\) es el total de tokens de la respuesta y \(r\) la velocidad de las piezas siguientes en tokens por segundo. Esta estimación usa \(m\ge1\) y \(r>0\).}
+\begin{equation}
+ t_{\mathrm{total}}\approx t_{\mathrm{first}}+\frac{m-1}{r}.
+ \label{eq:latency}
+\end{equation}
+\B{The first token is already included in the first wait. Divide the remaining \(m-1\) tokens by tokens per second to get seconds. At \(1.2\) seconds to first token and \(20\) tokens per second for the remaining \(79\) tokens of an 80-token answer, the estimate is \(1.2+79/20=5.15\) seconds. One-token output has no additional decode delay in this model. Measure from the user's device to include queue and network time.}
+{El primer token ya está incluido en la espera inicial. Divide los \(m-1\) tokens restantes por la tasa de tokens por segundo para obtener segundos. Con \(1.2\) segundos hasta el primer token y \(20\) tokens por segundo para los \(79\) restantes de una respuesta de 80, la estimación es \(1.2+79/20=5.15\) segundos. Una salida de un token carece de demora adicional de decodificación en este modelo. Mide desde el dispositivo del usuario para incluir cola y red.}
+
+\section{\B{Choose how to pick a token}{Elige cómo seleccionar un token}}
+
+\B{Greedy decoding chooses the token with highest current probability, with a tie rule if needed. It can miss the most probable complete sequence. In a toy tree, the first branches have probabilities \(0.60\) and \(0.40\). The best completion under the first has conditional probability \(0.50\), and the best completion under the second has \(0.90\). The best paths through the two branches have probabilities \(0.30\) and \(0.36\). Greedy goes down the first. Beam search keeps several partial sequences and uses their scores to decide which to extend. A finite beam can still prune the eventual best answer, and length penalties change the criterion \citep{xiao}.}
+{La decodificación voraz elige el token de mayor probabilidad actual, con una regla de desempate si hace falta. Puede perder la secuencia completa más probable. En un árbol didáctico, las primeras ramas tienen probabilidades \(0.60\) y \(0.40\). La mejor continuación de la primera tiene probabilidad condicional \(0.50\), y la de la segunda \(0.90\). Las mejores rutas por cada rama tienen probabilidades \(0.30\) y \(0.36\). La decodificación voraz toma la primera. La búsqueda por haz conserva varias secuencias parciales y usa sus puntuaciones para decidir cuáles extender. Un haz finito todavía puede podar la mejor respuesta y las penalizaciones por longitud cambian el criterio \citep{xiao}.}
+
+\B{You can let the model draw a piece by chance. Think of a bag of slips where some pieces have more slips than others. The odds come from the model's scores. The \term{temperature} \(\tau\) changes how strongly it favours the pieces with the highest scores.
+
+\moremath
+Divide each score \(z_i\) by the same positive \(\tau\) before you use softmax. The formula gives the new chance of piece \(i\).}
+{Puedes dejar que el modelo saque una pieza al azar. Piensa en una bolsa en la que unas piezas tienen más papelitos que otras. Las probabilidades salen de las puntuaciones del modelo. La \term{temperatura} \(\tau\) cambia cuánto favorece a las piezas con las puntuaciones más altas.
+
+\moremath
+Divide cada puntuación \(z_i\) entre la misma \(\tau\) positiva antes de usar softmax. La fórmula da la probabilidad nueva de la pieza \(i\).}
+\begin{equation}
+ p_i(\tau)=\frac{\exp(z_i/\tau)}{\sum_j\exp(z_j/\tau)} .
+ \label{eq:temperature}
+\end{equation}
+\B{Divide each logit by the same temperature and convert the result to probabilities. At \(\tau=1\), the distribution stays at its original scale. Lowering \(\tau\) gives the larger logits more relative weight. With two logits \(0,\ln 3\), the probabilities are \(1/4,3/4\) at \(\tau=1\) and \(1/10,9/10\) at \(\tau=0.5\). As temperature grows without bound, the probabilities for a finite set of finite logits approach a uniform distribution. Some interfaces label greedy mode as temperature zero. Equation~\eqref{eq:temperature} itself requires positive temperature.}
+{Divide cada logit por la misma temperatura y convierte el resultado en probabilidades. Con \(\tau=1\), la distribución conserva su escala original. Reducir \(\tau\) da mayor peso relativo a los logits grandes. Con dos logits \(0,\ln 3\), las probabilidades son \(1/4,3/4\) para \(\tau=1\) y \(1/10,9/10\) para \(\tau=0.5\). Si la temperatura crece sin límite, las probabilidades de un conjunto finito de logits finitos se acercan a una distribución uniforme. Algunas interfaces llaman temperatura cero al modo voraz. La ecuación~\eqref{eq:temperature} requiere temperatura positiva.}
+
+\B{You can also narrow the list before you draw. Top-\(k\) keeps a fixed number \(k\) of the most likely pieces. Top-\(p\) starts at the top of the list and keeps adding pieces until their chances add up to at least \(p\), the share you chose. Divide each chance you kept by the sum of those chances. The new shares then add to one. Write down how you break ties and which rule you apply first \citep{nucleus}.}
+{También puedes acortar la lista antes de sacar una pieza. Top-\(k\) guarda una cantidad fija \(k\) de las piezas más probables. Top-\(p\) empieza por arriba y añade piezas hasta que sus probabilidades sumen al menos \(p\), la parte que elegiste. Divide cada probabilidad que guardaste entre la suma de esas probabilidades. Así las partes nuevas suman uno. Anota cómo resuelves los empates y qué regla aplicas primero \citep{nucleus}.}
+
+\lab{\B{A small nucleus}{Un núcleo pequeño}}
+\B{Use four sorted probabilities \(0.50,0.25,0.15,0.10\). A threshold of \(0.70\) retains the first two, since the first alone falls short and together they total \(0.75\). The retained probabilities are \(0.50/0.75=2/3\) and \(0.25/0.75=1/3\). A threshold of \(0.50\) keeps only the first token under the reach-or-exceed rule. A distribution choice changes the variety of generated answers. Accuracy still depends on evidence and verification.}
+{Usa cuatro probabilidades ordenadas \(0.50,0.25,0.15,0.10\). Un umbral de \(0.70\) conserva las dos primeras porque la primera no basta y juntas suman \(0.75\). Las probabilidades conservadas son \(0.50/0.75=2/3\) y \(0.25/0.75=1/3\). Un umbral de \(0.50\) conserva solo el primer token con la regla de alcanzar o superar. La distribución cambia la variedad de respuestas. La exactitud sigue dependiendo de evidencia y verificación.}
+
+\section{\B{Budget for weights and the key--value cache}{Presupuesta los pesos y la caché de claves y valores}}
+
+\B{Model weights consume memory before a prompt arrives. A model with seven billion weights at two bytes each uses 14 billion bytes for the weights, about 13.0 GiB. Four-bit storage has an ideal weight payload of 3.5 billion bytes. Scales, metadata, temporary buffers and parts kept at higher precision add to it. Quantisation changes which numbers can be represented. Evaluate the actual model on your tasks after quantising.}
+{Los pesos consumen memoria antes de que llegue la entrada. Un modelo con siete mil millones de pesos de dos bytes usa 14 mil millones de bytes solo para los pesos, unos 13.0 GiB. El almacenamiento de cuatro bits tiene una carga ideal de 3.5 mil millones de bytes. Escalas, metadatos, búferes y partes de mayor precisión se añaden a la cifra. La cuantización cambia qué números se pueden representar. Evalúa el modelo en tus tareas después de cuantizarlo.}
+
+\B{Each piece the model keeps needs space for a key and a value. A longer message or reply can take more space in that \term{key--value cache}, or KV cache. A store with several requests open at once also needs room for each request's notes.
+
+\moremath
+The formula counts the bytes for one sequence when all its layers use the same sizes.}
+{Cada pieza que el modelo guarda necesita espacio para una clave y un valor. Un mensaje o una respuesta más largos pueden ocupar más espacio en esa \term{caché de claves y valores}, o caché KV. Si hay varias solicitudes abiertas a la vez, también hace falta espacio para las notas de cada una.
+
+\moremath
+La fórmula cuenta los bytes de una secuencia cuando todas sus capas usan los mismos tamaños.}
+\begin{equation}
+ B_{\mathrm{KV}}=2Lnh_{\mathrm{kv}}d_hb .
+ \label{eq:kv}
+\end{equation}
+\B{The first factor of two counts keys and values. \(L\) is the number of layers, \(n\) the number of stored positions, \(h_{\mathrm{kv}}\) the number of key--value heads per layer, \(d_h\) the width of one such head and \(b\) bytes per number. With \(L=32,n=4{,}096,h_{\mathrm{kv}}=8,d_h=128,b=2\), the payload is \(536{,}870{,}912\) bytes, or 512 MiB. At 1,024 positions it is 128 MiB. Two unrelated 4,096-position sequences double the payload if they share no storage.}
+{El primer factor dos cuenta claves y valores. \(L\) es el número de capas, \(n\) las posiciones guardadas, \(h_{\mathrm{kv}}\) las cabezas de claves y valores por capa, \(d_h\) el ancho de una cabeza y \(b\) los bytes por número. Con \(L=32,n=4{,}096,h_{\mathrm{kv}}=8,d_h=128,b=2\), la carga es \(536{,}870{,}912\) bytes, o 512 MiB. Para 1\,024 posiciones es 128 MiB. Dos secuencias independientes de 4\,096 posiciones duplican la carga si no comparten almacenamiento.}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[width=.9\textwidth,height=57mm,xmin=0,xmax=4200,ymin=0,ymax=550,
+ xlabel={\B{Stored positions}{Posiciones guardadas}},ylabel={\B{Cache payload (MiB)}{Carga de caché (MiB)}},
+ xtick={0,1024,2048,3072,4096},ytick={0,128,256,384,512},grid=major,grid style={softgrey},scaled ticks=false,
+ /pgf/number format/1000 sep={\,}]
+\addplot[navy,thick,mark=*] coordinates {(0,0)(1024,128)(2048,256)(3072,384)(4096,512)};
+\end{axis}
+\end{tikzpicture}
+\caption{\B{Idealised KV payload under Equation~\eqref{eq:kv} and the worked example's dimensions. The slope is 128 KiB per position. Allocation overhead and model weights are outside the plotted quantity.}{Carga idealizada de caché KV según la ecuación~\eqref{eq:kv} y las dimensiones del ejemplo. La pendiente es 128 KiB por posición. Los gastos de asignación y los pesos quedan fuera de la gráfica.}}
+\label{fig:kvmemory}
+\end{figure}
+
+\B{Several queries can share the same set of keys and values. This is called \term{grouped-query attention}, and it can save space. A server can also keep the notes for the same first part of a prompt. Share those notes only if the model, tokenizer, text and access rules match.
+
+Serving several requests at once can finish more work in a minute. It may make one driver wait longer for the first line. Systems can split memory into small blocks so messages of different lengths leave less space empty. Write down how many requests were active and how long their messages were when you timed the tool \citep{paged,gqa}.}
+{Varias consultas pueden compartir las mismas claves y valores. Es la \term{atención de consultas agrupadas} y puede ahorrar espacio. Un servidor también puede guardar las notas de la misma parte inicial de una instrucción. Comparte esas notas solo si coinciden el modelo, el tokenizador, el texto y las reglas de acceso.
+
+Atender varias solicitudes a la vez puede terminar más trabajo en un minuto. También puede hacer que un conductor espere más por la primera línea. Algunos sistemas dividen la memoria en bloques pequeños para que los mensajes de distinto largo dejen menos espacio vacío. Anota cuántas solicitudes estaban abiertas y cuánto medían sus mensajes cuando tomaste el tiempo \citep{paged,gqa}.}
+
+\B{A faster model can guess the next few pieces as a draft. The main model checks the draft and decides which pieces to keep. This method is called \term{speculative decoding}. With the full check and correction rule, it can keep the same chances as the main model. A draft that gets rejected still takes work. Measure time with the number of requests you expect to serve \citep{specdec}.}
+{Un modelo más rápido puede proponer las próximas piezas como borrador. El modelo principal lo revisa y decide cuáles guardar. El método se llama \term{decodificación especulativa}. Con la regla completa de revisión y corrección, puede conservar las mismas probabilidades del modelo principal. Un borrador rechazado igual cuesta trabajo. Mide el tiempo con la cantidad de solicitudes que esperas atender \citep{specdec}.}
+
+\section{\B{Measure the service where people use it}{Mide el servicio donde se utiliza}}
+
+\B{Test on a phone with a good connection, then try a weaker one. A public desk in the Turks and Caicos Islands could use the same test. Write down when the first piece arrived, when the reply ended, how much text arrived and which replies stopped early. The wait for one person is \term{latency}. The amount of work done per minute across everyone is \term{throughput}.
+
+Put the times for finished replies in order. Report the middle time, or \term{median}, and a time near the slow end. A \term{percentile} tells you what share of those replies finished by a certain time. Say how many times you tested, which requests did not finish and how long the messages were.}
+{Prueba en un teléfono con buena conexión y luego con una señal más débil. Una oficina pública de las Islas Turcas y Caicos podría hacer la misma prueba. Anota cuándo llegó la primera pieza, cuándo terminó la respuesta, cuánto texto llegó y qué respuestas se cortaron. La espera de una persona es la \term{latencia}. El trabajo total por minuto entre todas las personas es el \term{rendimiento}.
+
+Ordena los tiempos de las respuestas que terminaron. Indica el tiempo del medio, o \term{mediana}, y un tiempo cerca del extremo lento. Un \term{percentil} indica qué parte de esas respuestas terminó antes de cierto tiempo o justo en él. Di cuántas veces hiciste la prueba, qué solicitudes quedaron sin terminar y cuánto medían los mensajes.}
+
+\B{For a clinic appointment directory or an island office with a weak connection, a compact list of dated records may work during outages. Store only approved information for offline access. Show when it was last updated and which questions need a live check. Provide an equivalent route by phone, desk or printed sheet when the task calls for it. A generative answer can follow after the person receives the record they need.}
+{Para un directorio de citas o una oficina insular con mala conexión, una lista compacta de registros fechados puede servir durante fallas. Guarda solo información aprobada para acceso sin conexión. Muestra la fecha de actualización y qué preguntas requieren una consulta actual. Cuando la tarea lo requiera, ofrece una vía equivalente por teléfono, ventanilla o papel. Una respuesta generativa puede llegar después de que la persona reciba el registro que necesita.}
+
+\lesson{\B{Set the rule for a weak signal}
+{Fija la regla para una señal débil}}
+\B{Put the order number and date on the first line. Time how long it takes to see both, even if some text arrives sooner. In the worked example, the full reply would take about 5.15 seconds. If the driver can wait only 4 seconds, or the list is cut off or out of date, use the current signed paper list for that order. If you cannot find it, hold the load and ask the packer to confirm the count.}
+{Pon el número de pedido y la fecha en la primera línea. Mide cuánto tardan en verse los dos datos, aunque llegue texto antes. En el ejemplo resuelto, la respuesta completa tardaría unos 5.15 segundos. Si el conductor solo puede esperar 4 segundos, o si la lista llega cortada o está vieja, usa la lista de papel vigente y firmada de ese pedido. Si no aparece, detén la carga y pide a quien empacó que confirme el conteo.}
+
+\checklist{
+\item \B{Distinguish prefill, decode, cache and observed user latency.}{Distinguir procesamiento inicial, decodificación, caché y latencia observada.}
+\item \B{Reproduce the probabilities after temperature or nucleus filtering.}{Reproducir probabilidades después de aplicar temperatura o filtro de núcleo.}
+\item \B{Estimate KV payload and explain what the estimate excludes.}{Estimar la carga de caché y explicar qué excluye.}}
+\exercises{
+\item \B{For \(0.50,0.25,0.15,0.10\), compute top-\(p\) probabilities at \(p=0.80\).}{Para \(0.50,0.25,0.15,0.10\), calcula las probabilidades top-\(p\) con \(p=0.80\).}
+\item \B{If first-token time is \(0.8\) s and 39 later tokens arrive at 13 tokens/s, estimate the total time.}{Si el primer token tarda \(0.8\) s y 39 tokens posteriores llegan a 13 tokens/s, estima el tiempo total.}
+\item \B{Halve the number of key--value heads in the cache example, keeping other dimensions fixed. What is the new payload at 4,096 positions?}{Reduce a la mitad las cabezas KV del ejemplo y conserva las demás dimensiones. ¿Cuál es la carga con 4\,096 posiciones?}
+\item \B{You observe lower throughput and lower first-token time in one test. Give a workload change that could explain both.}{Observas menor rendimiento y menor tiempo al primer token en una prueba. Da un cambio de carga que pueda explicar ambos.}}

@@ -1,0 +1,139 @@
+\chapter{\B{Reasoning, verification and deployment}{Razonamiento, verificación y puesta en servicio}}
+\label{ch:reasoning}
+
+\B{You are in charge of loading a boat in Grenada during a practice drill. You count 72 crates on the dock. Some go to Carriacou and some to Petite Martinique. Each island has sent the fewest crates it needs and the most it can handle. The boat can leave once you have a plan for all 72.
+
+You can choose how many crates go to each island within those limits. The dispatch lead can change the size of the shipment or confirm a new limit. An assistant offers a plan. Before you let the crew load the boat, check the total and both island limits. The numbers in this drill are fictional. CDEMA's dated Hurricane Beryl reports show how actual reports tie an update to a place and a date \citep{cdema}.}
+{Estás a cargo de cargar un barco en Granada durante un simulacro. Cuentas 72 cajas en el muelle. Algunas van a Carriacou y otras a Petite Martinique. Cada isla ha enviado el mínimo de cajas que necesita y el máximo que puede recibir. El barco puede salir cuando tengas un plan para las 72.
+
+Tú eliges cuántas cajas van a cada isla dentro de esos límites. Quien dirige el despacho puede cambiar el tamaño del envío o confirmar un nuevo límite. Un asistente propone un plan. Antes de que la tripulación cargue el barco, verifica el total y los dos límites. Las cifras del simulacro son ficticias. Los informes de CDEMA sobre el huracán Beryl muestran cómo los reportes reales vinculan una actualización con un lugar y una fecha \citep{cdema}.}
+
+\section{\B{Write the constraints before you ask for a plan}{Escribe las restricciones antes de pedir un plan}}
+
+\B{You can move a crate from one pile to the other. Each move still has to keep the piles within the islands' limits. A rule that each plan must follow is called a \term{constraint}. First list the rules. Then decide how to tell which of the plans that follow them is best. Ask the assistant to show you the two piles it chose. You can count the crates and check its answer yourself.}
+{Puedes pasar una caja de una pila a la otra. Cada cambio debe dejar las pilas dentro de los límites de las islas. Una regla que cada plan debe cumplir se llama \term{restricción}. Primero escribe las reglas. Luego decide cómo elegir el mejor de los planes que las cumplen. Pídele al asistente que muestre las dos pilas que eligió. Tú puedes contar las cajas y comprobar su respuesta.}
+
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{\textwidth}{@{}Yrrr@{}}
+\toprule
+\B{Destination}{Destino} & \B{Minimum crates}{Mínimo de cajas} & \B{Maximum crates}{Máximo de cajas} & \B{Points per crate}{Puntos por caja}\\
+\midrule
+Carriacou & 24 & 48 & 2\\
+Petite Martinique & 18 & 30 & 1\\
+\bottomrule
+\end{tabularx}
+\caption{\B{The dispatch exercise uses whole crates and a fixed 72-crate shipment. The point weights express the exercise owner's priorities.}{El ejercicio usa cajas enteras y un envío fijo de 72. Los pesos en puntos expresan prioridades del responsable del ejercicio.} \toy}
+\label{tab:crates}
+\end{table}
+
+\B{Dispatch gives you a points rule for this drill. Each crate for Carriacou earns two points. Each crate for Petite Martinique earns one. Give the islands what they need, stay within their limits and aim for the most points. The table gives you the numbers. The equations write the same rules using \(c\) for Carriacou and \(p\) for Petite Martinique. Read \(\le\) as “at most”. The \(\mathbb Z\) says you count whole crates.}
+{Despacho te da una regla de puntos para el simulacro. Cada caja para Carriacou vale dos puntos. Cada caja para Petite Martinique vale uno. Dale a cada isla lo que necesita, respeta sus límites y busca la mayor puntuación. El cuadro te da las cifras. Las ecuaciones escriben las mismas reglas con \(c\) para Carriacou y \(p\) para Petite Martinique. Lee \(\le\) como «como máximo». La \(\mathbb Z\) indica que cuentas cajas enteras.}
+
+\B{Try 42 crates for Carriacou and 30 for Petite Martinique. You have 72 crates and both piles are within their limits. Move one crate from Petite Martinique's pile to Carriacou's. You lose one point and gain two, so the total goes up by one. How many more moves can you make before you reach a limit?}
+{Prueba con 42 cajas para Carriacou y 30 para Petite Martinique. Tienes 72 cajas y las dos pilas respetan sus límites. Pasa una caja de la pila de Petite Martinique a la de Carriacou. Pierdes un punto y ganas dos, así que el total sube un punto. ¿Cuántos movimientos más puedes hacer antes de llegar a un límite?}
+
+\begin{align}
+ c+p&=72,\qquad 24\le c\le48,\qquad18\le p\le30,\notag\\
+ \text{\B{maximise}{maximizar}}\quad U&=2c+p,\qquad c,p\in\mathbb Z .
+ \label{eq:crates}
+\end{align}
+\B{\(c\) and \(p\) count whole crates for Carriacou and Petite Martinique. The equality uses the full shipment. The inequalities give the allowed ranges. \(U\) adds two points per crate for Carriacou and one for Petite Martinique. Substituting \(p=72-c\) gives \(U=72+c\). The bound \(p\le30\) requires \(c\ge42\), and \(p\ge18\) requires \(c\le54\). Combined with the Carriacou bounds, the allowed integers are 42 through 48. More \(c\) gives a higher score here, so choose \(c=48,p=24\). The score is 120 points.}
+{\(c\) y \(p\) cuentan cajas enteras para Carriacou y Petite Martinique. La igualdad usa el envío completo. Las desigualdades dan los intervalos permitidos. \(U\) suma dos puntos por caja para Carriacou y uno para Petite Martinique. Al sustituir \(p=72-c\), queda \(U=72+c\). La condición \(p\le30\) exige \(c\ge42\), y \(p\ge18\) exige \(c\le54\). Con los límites de Carriacou, se admiten los enteros de 42 a 48. Aquí un \(c\) mayor da mayor puntuación, así que elige \(c=48,p=24\). La puntuación es 120.}
+
+\B{Count and score the two piles before you approve the load.}
+{Cuenta y puntúa las dos pilas antes de aprobar la carga.}
+\[48+24=72,\qquad 2\times48+24=120.\]
+
+\B{Check a changed record. If Carriacou's cap falls to 40 while Petite Martinique can take only 30, the largest total is 70. The requirement to send all 72 is infeasible. A safe draft names the conflict and asks an authorised person to change the shipment or capacity. A fluent answer offering \(40+32\) has a total of 72 and breaks the second cap. Test this case even if the training examples only showed successful allocations.}
+{Comprueba un registro modificado. Si el límite de Carriacou baja a 40 y Petite Martinique solo acepta 30, el mayor total es 70. Enviar las 72 resulta inviable. Un borrador adecuado identifica el conflicto y pide a una persona autorizada cambiar el envío o la capacidad. Una respuesta fluida de \(40+32\) suma 72 e incumple el segundo límite. Prueba este caso aunque los ejemplos de entrenamiento solo mostraran asignaciones exitosas.}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[width=.86\textwidth,height=52mm,xmin=41.5,xmax=48.5,ymin=113,ymax=121,
+ xlabel={\B{Carriacou crates \(c\)}{Cajas para Carriacou \(c\)}},ylabel={\B{Priority score \(U\)}{Puntuación \(U\)}},
+ xtick={42,43,44,45,46,47,48},ytick={114,116,118,120},grid=major,grid style={softgrey}]
+ \addplot[only marks,mark=*,navy] coordinates {(42,114)(43,115)(44,116)(45,117)(46,118)(47,119)(48,120)};
+ \addplot[only marks,mark=square*,mark size=3pt,red!56!black] coordinates {(48,120)};
+\end{axis}
+\end{tikzpicture}
+\caption{\B{Each mark is a feasible whole-crate allocation under the original caps. For each \(c\), the other island gets \(72-c\). The square marks the best score under the specified weights.}{Cada marca es una asignación factible de cajas enteras con los límites originales. Para cada \(c\), la otra isla recibe \(72-c\). El cuadrado marca la mayor puntuación con los pesos indicados.} \toy}
+\label{fig:crates}
+\end{figure}
+
+\section{\B{Ask for evidence you can verify}{Pide evidencia que puedas verificar}}
+
+\B{Ask the assistant to show the steps behind its crate plan. One way of asking for steps is called \term{chain-of-thought prompting}. It has helped on some tasks in studies \citep{cot}. An explanation can sound good and leave out a step that shaped the answer. You can check the work you see. Ask for the source rows, the two pile counts, the total and the score. Check each count against the rules to see where a plan breaks one \citep{unfaithful}.}
+{Pídele al asistente que muestre los pasos del plan de cajas. Una forma de pedir esos pasos se llama \term{instrucción de cadena de razonamiento}. Ha ayudado en algunas tareas de estudios \citep{cot}. Una explicación puede sonar bien y saltarse un paso que cambió la respuesta. Tú puedes revisar el trabajo que ves. Pide las filas de origen, los conteos de las dos pilas, el total y la puntuación. Comprueba cada conteo con las reglas para ver dónde incumple una el plan \citep{unfaithful}.}
+
+\B{Check the sum, both limits and the points one at a time. A plan can fit the limits and earn fewer points than another plan. List the seven choices that fit and compare their scores. You can check the list with \(U=72+c\), the shorter way to calculate the points. Try again with a lower limit. Your check should reject the request if the islands cannot take the whole load.}
+{Comprueba por separado la suma, los dos límites y los puntos. Un plan puede respetar los límites y ganar menos puntos que otro. Haz una lista de las siete opciones que caben y compara sus puntuaciones. Puedes verificar la lista con \(U=72+c\), la forma corta de calcular los puntos. Vuelve a probar con un límite más bajo. La revisión debe rechazar la solicitud si las islas no pueden recibir toda la carga.}
+
+\B{You can ask a model to try the same problem a few times. You can then compare scores, check the results against the rules, or go with the answer it gave most often. Picking the answer that comes up most is called \term{self-consistency} \citep{selfconsistency}.
+
+\moremath
+Suppose you have three attempts. Each has chance \(p\) of being right. Assume the attempts are independent. That means seeing one result leaves the chances for the others the same. A majority is right if at least two attempts are right.}
+{Puedes pedirle al modelo que intente resolver el mismo problema varias veces. Después puedes comparar puntuaciones, revisar los resultados con las reglas o elegir la respuesta que dio más veces. Elegir la respuesta más repetida se llama \term{autoconsistencia} \citep{selfconsistency}.
+
+\moremath
+Supón que haces tres intentos. Cada uno tiene probabilidad \(p\) de acertar. Supón que son independientes. Eso significa que ver un resultado no cambia las probabilidades de los demás. La mayoría acierta si al menos dos intentos aciertan.}
+\begin{equation}
+ P(\text{\B{correct majority}{mayoría correcta}})=3p^2(1-p)+p^3 .
+ \label{eq:majority}
+\end{equation}
+\B{There are three orders with exactly two correct decisions, each with probability \(p^2(1-p)\). Add the case with all three correct, \(p^3\). At \(p=0.7\), the result is \(0.784\). Three draws using one fixed wrong record can still be independent conditional on that record. Voting cannot repair an error all draws inherit from it. In the extreme of identical outcomes the majority has the same accuracy as one attempt. Compare repeated sampling with a lookup or exact verifier before spending more compute.}
+{Hay tres órdenes con exactamente dos decisiones correctas, cada uno con probabilidad \(p^2(1-p)\). Añade el caso de las tres correctas, \(p^3\). Para \(p=0.7\), el resultado es \(0.784\). Tres muestras con un mismo registro erróneo fijo todavía pueden ser independientes dadas esas condiciones. Votar no corrige un error que todas heredan del registro. En el extremo de resultados idénticos, la mayoría tiene la misma exactitud que un intento. Compara el muestreo repetido con una consulta o un verificador exacto antes de gastar más cómputo.}
+
+\B{You can teach a model by checking its final answer, its steps or both. Checking the steps can show where it first lost track of a rule. Checking the final answer tells you whether its plan worked. Both checks need correct examples. Save a few new cases with changed limits to see whether it learned to follow the rules \citep{process,xiao}.}
+{Puedes enseñar a un modelo revisando la respuesta final, sus pasos o los dos. Revisar los pasos puede mostrar en qué punto perdió de vista una regla. Revisar la respuesta final te dice si el plan funcionó. Las dos revisiones necesitan ejemplos correctos. Guarda casos nuevos con límites distintos para ver si aprendió a seguir las reglas \citep{process,xiao}.}
+
+\section{\B{Decide when a reply should be withheld}{Decide cuándo retener una respuesta}}
+\label{sec:release}
+
+\B{Sometimes you can answer. Sometimes you need to ask for a route, a date or a clearer record. The tool can also say the records leave the answer open and pass the case to a person. That is called \term{abstaining}. Count how often it gives an answer and how many of those answers have an error that matters.
+
+Let \(n>0\) be the total number of requests you check. Let \(a\) be the number that got a factual answer. Leave out requests where the tool only asks a question or passes the case to someone. Let \(e\) be the number of those answers with an error that matters.}
+{A veces puedes responder. A veces necesitas pedir una ruta, una fecha o un registro más claro. La herramienta también puede decir que los registros dejan la pregunta abierta y pasar el caso a una persona. Eso se llama \term{abstenerse}. Cuenta con qué frecuencia da una respuesta y cuántas de esas respuestas tienen un error que importa.
+
+Sea \(n>0\) el total de solicitudes que revisas. Sea \(a\) la cantidad que recibió una respuesta sobre un dato. Deja fuera los casos donde la herramienta solo hace una pregunta o pasa el caso a alguien. Sea \(e\) la cantidad de esas respuestas con un error que importa.}
+\begin{equation}
+ \mathrm{Coverage}=\frac{a}{n},\qquad
+ \mathrm{Error}_{\mathrm{answered}}=\frac{e}{a}\quad(a>0).
+ \label{eq:coverage}
+\end{equation}
+\B{Coverage divides answers by requests. Answered error divides material errors by answers. If 16 of 20 receive answers and two have errors, coverage is 80\% and answered error is 12.5\%. A stricter policy that answers 12 and misses one gives 60\% coverage and about 8.3\% answered error. The remaining requests still need a route to help. If the assistant answers none, the second fraction has a zero denominator. Record zero coverage and leave answered error undefined.}
+{La cobertura divide respuestas por peticiones. El error entre respuestas divide errores materiales por respuestas. Si se responden 16 de 20 y dos tienen errores, la cobertura es 80\% y el error entre respuestas 12.5\%. Una política más estricta que responda 12 y falle una da 60\% de cobertura y cerca de 8.3\% de error. Las peticiones restantes todavía necesitan una vía de ayuda. Si el asistente no responde ninguna, el denominador de la segunda fracción es cero. Registra cobertura cero y deja ese error sin definir.}
+
+\B{Think about what would happen if someone acted on the answer. In a practice case in Saint Eustatius, a wrong room number can send a visitor to another building. A wrong date can make someone miss a deadline. Record both errors. Give each kind of error a rule that says who checks it and when to stop the tool. Keep the counts by task, place and language. A small test can miss a rare error \citep{helm,nist}.}
+{Piensa qué pasaría si alguien actuara según la respuesta. En un caso de práctica en San Eustaquio, un número de sala equivocado puede mandar a una visita a otro edificio. Una fecha equivocada puede hacer que alguien pierda el plazo. Anota los dos errores. Dale a cada tipo de error una regla que diga quién lo revisa y cuándo se detiene la herramienta. Guarda los conteos por tarea, lugar e idioma. Una prueba pequeña puede pasar por alto un error poco común \citep{helm,nist}.}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=8mm]
+\node[nodebox] (a) {\B{Proposed answer}{Respuesta propuesta}};
+\node[nodebox,fill=softgold,right=of a] (b) {\B{Check facts and permissions}{Verifica hechos y permisos}};
+\node[nodebox,fill=softgreen,right=of b,yshift=9mm] (c) {\B{Release answer with evidence}{Entrega la respuesta con evidencia}};
+\node[nodebox,fill=softruby,right=of b,yshift=-9mm] (d) {\B{Clarify or hand off}{Aclara o deriva}};
+\draw[mainarr](a)--(b);
+\draw[mainarr](b.east)--node[tag,above,sloped]{\B{pass}{cumple}}(c.west);
+\draw[mainarr](b.east)--node[tag,below,sloped]{\B{review}{revisión}}(d.west);
+\end{tikzpicture}
+\caption{\B{The review branch keeps the question and relevant record IDs. An unsupported time, a denied action or a missing route can lead to different forms of handoff.}{La rama de revisión conserva la pregunta y los identificadores pertinentes. Una hora sin respaldo, una acción denegada o una ruta ausente pueden llevar a distintos tipos de derivación.}}
+\label{fig:review}
+\end{figure}
+
+\B{Before you try the tool with a small group, write a card that says what it can do and where you know it can go wrong. This is a \term{system card} \citep{modelcards}. Save the versions of the records, the model and its instructions. Decide who can switch the tool off and how people can get the official records while it is off. During the trial, look at answers people received and cases the tool passed back to staff. Practise the switch before you need it.}
+{Antes de probar la herramienta con un grupo pequeño, prepara una ficha que diga qué puede hacer y en qué casos sabes que puede fallar. Es una \term{ficha del sistema} \citep{modelcards}. Guarda las versiones de los registros, el modelo y sus instrucciones. Decide quién puede apagar la herramienta y cómo se consiguen los registros oficiales mientras está apagada. Durante la prueba, mira las respuestas que recibió la gente y los casos que la herramienta pasó al personal. Practica el cambio antes de necesitarlo.}
+
+\lesson{\B{Decide whether to load}
+{Decide si se carga el barco}}
+\B{With the first limits, you can approve 48 crates for Carriacou and 24 for Petite Martinique. When Carriacou can take only 40, both islands can take at most 70 in total. Hold the plan and show dispatch which limit prevents you from loading all 72. The crew needs a new instruction from dispatch before it loads.}
+{Con los primeros límites, puedes aprobar 48 cajas para Carriacou y 24 para Petite Martinique. Cuando Carriacou solo puede recibir 40, entre las dos islas pueden recibir como máximo 70. Detén el plan y muestra a despacho qué límite impide cargar las 72. La tripulación necesita otra instrucción de despacho antes de cargar.}
+
+\checklist{
+\item \B{Check a proposed allocation and independently test optimality.}{Verificar una asignación propuesta y comprobar por otra vía si es óptima.}
+\item \B{State the independence assumption behind the majority calculation.}{Indicar el supuesto de independencia detrás del cálculo de mayoría.}
+\item \B{Choose a response policy using both coverage and error severity.}{Elegir una política de respuesta con cobertura y gravedad de errores.}}
+\exercises{
+\item \B{If Carriacou's cap is 45 and other inputs stay fixed, find the best whole-crate allocation and score.}{Si el máximo de Carriacou es 45 y lo demás sigue igual, halla la mejor asignación entera y su puntuación.}
+\item \B{Compute majority correctness at \(p=1/2\) and \(p=1\) under independence.}{Calcula la exactitud de la mayoría en \(p=1/2\) y \(p=1\) con independencia.}
+\item \B{An assistant answers 24 of 30 requests with three material errors. Report coverage and answered error.}{Un asistente responde 24 de 30 peticiones y comete tres errores materiales. Informa cobertura y error entre respuestas.}
+\item \B{Write a stop rule for a stale official source. Specify how users reach a person when it triggers.}{Redacta una regla de suspensión por una fuente oficial desactualizada. Indica cómo se contacta a una persona cuando se activa.}}

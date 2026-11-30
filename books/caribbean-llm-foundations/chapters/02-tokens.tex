@@ -1,0 +1,202 @@
+\chapter{\B{Tokens and Transformer blocks}{Tokens y bloques Transformer}}
+\label{ch:tokens}
+
+\B{Your new order app gets a lunch message in Jamaican Creole. It reads \emph{Mi waan patty}. In this exercise we read it as “I want a patty”. The cashier asks how many before they confirm the order. A model first gets a list of numbers made from pieces of the message. Two ways of cutting up the same text give lists of different lengths.
+
+You lead the trial. You choose which model and tokenizer to test together. Each model uses the tokenizer it was trained with. The paper exercise below lets you compare the number of pieces. When you try a trained model, ask the cashier to check what it made of the order.}
+{La nueva aplicación de pedidos recibe un mensaje en criollo jamaicano. Dice \emph{Mi waan patty}. En este ejercicio lo leemos como «Quiero un patty». En caja preguntan cuántos antes de confirmar el pedido. Un modelo recibe primero una lista de números hecha con fragmentos del mensaje. Dos maneras de dividir el mismo texto dan listas de distinto largo.
+
+Tú diriges la prueba. Eliges qué modelo y tokenizador probar juntos. Cada modelo usa el tokenizador con el que se entrenó. El ejercicio en papel te deja comparar la cantidad de piezas. Cuando pruebes un modelo entrenado, pide en caja que revisen qué entendió del pedido.}
+
+\section{\B{Segment the text and keep its meaning}{Segmenta el texto y conserva su sentido}}
+
+\B{A \term{tokenizer} cuts text into pieces called tokens. A piece might be a word, part of a word, a space, a mark like a comma, a unit of computer data called a byte or a special marker. The \term{vocabulary} \(\mathcal V\) is a list that gives each piece a number, called an ID. The ID points to a row in a table. A \term{detokenizer} uses the same rules to join the pieces back into text. Some tools put letters or accents into a common form first. Save the message as typed when the exact spelling matters.}
+{Un \term{tokenizador} corta el texto en piezas llamadas tokens. Una pieza puede ser una palabra, parte de una palabra, un espacio, un signo como una coma, una unidad de datos llamada byte o una marca especial. El \term{vocabulario} \(\mathcal V\) es una lista que da un número a cada pieza. Ese número se llama identificador, o ID, y señala una fila en un cuadro. Un \term{destokenizador} usa las mismas reglas para volver a unir las piezas. Algunas herramientas ponen letras o tildes en una forma común primero. Guarda el mensaje tal como se escribió cuando importa la grafía exacta.}
+
+\begin{figure}[htbp]
+\centering
+\flow{\B{Original message}{Mensaje original}\\ Mi waan patty}
+{\B{Toy pieces}{Piezas didácticas}\\ \texttt{Mi | waan | patty}}
+{\B{Lookup IDs}{Identificadores}\\ \texttt{5, 18, 32}}
+{\B{One list of numbers per ID}{Una lista de números por ID}}
+\caption{\B{Read left to right. The rule cuts the order into pieces, then gives each piece an ID. At the last box, the model uses the ID to look up a list of numbers it learned. The example IDs are made up.}
+{Lee de izquierda a derecha. La regla corta el pedido en piezas y luego le da un ID a cada pieza. En el último cuadro, el modelo usa el ID para buscar una lista de números que aprendió. Los ID del ejemplo son inventados.}}
+\label{fig:tokens}
+\end{figure}
+
+\B{Try the two made-up tokenizers in Table~\ref{tab:tokens}. Start at the left of each word. Find the longest piece that fits, mark it and move on. Build each list of pieces from its own column. Count the pieces and leave spaces out of this exercise. If no piece fits, mark that input as a case your list cannot read. Tokenizers used in large models can choose pieces in other ways \citep{bpe,sentencepiece}.}
+{Prueba los dos tokenizadores inventados del cuadro~\ref{tab:tokens}. Empieza a la izquierda de cada palabra. Busca la pieza más larga que encaje, márcala y sigue. Arma cada lista de piezas con su propia columna. Cuenta las piezas sin incluir los espacios. Si ninguna pieza encaja, marca esa entrada como un caso que tu lista no puede leer. Los tokenizadores de modelos grandes pueden elegir las piezas de otras maneras \citep{bpe,sentencepiece}.}
+
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{\textwidth}{@{}L{.27\textwidth}YY@{}}
+\toprule
+\B{Teaching utterance}{Enunciado didáctico} & \B{Vocabulary A}{Vocabulario A} & \B{Vocabulary B}{Vocabulario B}\\
+\midrule
+\textit{Mi waan patty} & \texttt{Mi | waan | patty} & \texttt{Mi | wa | an | pat | ty}\\
+\textit{Mwen vle dlo} & \texttt{Mwen | vle | dlo} & \texttt{M | wen | vle | d | lo}\\
+\textit{Bon dia} & \texttt{Bon | dia} & \texttt{Bon | di | a}\\
+\textit{Bonjou} & \texttt{Bonjou} & \texttt{Bon | jou}\\
+\textit{La guagua llegó} & \texttt{La | guagua | llegó} & \texttt{La | gua | gua | lle | gó}\\
+\textit{Ah reach} & \texttt{Ah | reach} & \texttt{A | h | re | ach}\\
+\bottomrule
+\end{tabularx}
+\caption{\B{Pieces from authored classroom utterances and short greetings. The vocabularies were constructed from these inputs. Different rows can express different intents. A and B produce 14 and 24 pieces across these six inputs. The split counts depend on the specified vocabulary and rule.}{Piezas de enunciados redactados para clase y saludos breves. Los vocabularios se construyeron a partir de estas entradas. Las filas pueden expresar intenciones distintas. A y B producen 14 y 24 piezas para estas seis entradas. Los conteos dependen del vocabulario y la regla indicados.}}
+\label{tab:tokens}
+\end{table}
+
+\B{In this exercise, read the lines in order as “I want a patty”, “I want water”, “Good morning”, “Hello” or “Good morning” in this context, “The bus arrived” and “I have arrived”. The examples use Jamaican Creole, Haitian Creole, Aruban Papiamento, Saint Lucian Kwéyòl, Caribbean Spanish and Trinidadian English Creole. \emph{Guagua} can mean a bus in several Caribbean varieties. A label in this table never determines how a person from that place speaks. A Jamaican Creole inference dataset gives examples of more formal comparison tasks \citep{jampatois}. See the Jamaican Language Unit, MIT-Haiti, Aruba's language guide, the Kwéyòl Dictionary, ASALE, Winer and Mühleisen for context \citep{jlu,mit,aruba,kweyol,asale,winer,apics}.}
+{En este ejercicio, lee las líneas en orden como «Quiero un patty», «Quiero agua», «Buenos días», «Hola» o «Buenos días» en este contexto, «Llegó el autobús» y «Ya llegué». Los ejemplos usan criollo jamaicano, criollo haitiano, papiamento de Aruba, kwéyòl de Santa Lucía, español caribeño y criollo inglés de Trinidad. \emph{Guagua} puede significar autobús en varias variedades caribeñas. Una etiqueta de este cuadro nunca determina cómo habla una persona de ese lugar. Un conjunto de inferencia en criollo jamaicano muestra tareas de comparación más formales \citep{jampatois}. Para el contexto, consulta la Unidad de Lengua Jamaicana, MIT-Haiti, la guía de Aruba, el diccionario de kwéyòl, ASALE y las obras de Winer y Mühleisen \citep{jlu,mit,aruba,kweyol,asale,winer,apics}.}
+
+\B{A model can read only so much text at a time. That space is its \term{context window}. If the same order takes more pieces, it uses more of the window. Some services also charge by the number of pieces. Compare the same messages with both tokenizers. Keep separate counts for different languages or ways of speaking. If you compare different messages, use ones with the same meaning.
+
+To get the number of pieces per word, add up the pieces and divide by the total number of words. This measure is called \term{fertility}.}
+{Un modelo solo puede leer cierta cantidad de texto a la vez. Ese espacio es su \term{ventana de contexto}. Si el mismo pedido ocupa más piezas, usa más espacio. Algunos servicios también cobran por la cantidad de piezas. Compara los mismos mensajes con los dos tokenizadores. Lleva conteos separados por idioma o forma de hablar. Si comparas mensajes distintos, usa mensajes con el mismo sentido.
+
+Para obtener la cantidad de piezas por palabra, suma las piezas y divide entre el total de palabras. Esta medida se llama \term{fertilidad}.}
+\begin{equation}
+ F=\frac{\sum_{i=1}^{n}t_i}{\sum_{i=1}^{n}w_i}.
+ \label{eq:fertility}
+\end{equation}
+\B{Add token counts \(t_i\) for \(n\) inputs and divide by the sum of word counts \(w_i\) for those same inputs. The table has 14 words, so A gives \(14/14=1\) and B gives \(24/14\approx1.71\). Longer inputs contribute more words to this ratio. Reporting the average of per-input ratios would answer a different question. Neither statistic tells you whether a model understood a message. Compare task success separately \citep{petrov}.}
+{Suma los conteos de tokens \(t_i\) de \(n\) entradas y divide por la suma de los conteos de palabras \(w_i\) de esas mismas entradas. El cuadro tiene 14 palabras, así que A da \(14/14=1\) y B da \(24/14\approx1.71\). Las entradas más largas aportan más palabras a esta razón. Promediar las razones por entrada respondería otra pregunta. Para saber si un modelo entendió el mensaje, mide por separado el éxito de la tarea \citep{petrov}.}
+
+\subsection{\B{Learn a merge from repeated pairs}{Aprende una fusión de pares repetidos}}
+
+\moremath
+\B{Imagine you see the same pair of letters in many orders. You can save space by keeping that pair as one piece. To decide which pair to join first, count how often each pair appears.}
+{Imagina que ves el mismo par de letras en muchos pedidos. Puedes ahorrar espacio si guardas ese par como una sola pieza. Para decidir qué par unir primero, cuenta cuántas veces aparece cada uno.}
+
+\B{A simplified byte-pair encoding exercise starts with characters inside words. Use \emph{guagua} three times, \emph{guante} once and \emph{agua} once. Count adjacent pairs, weighting each word by its frequency. Both \texttt{g u} and \texttt{u a} occur eight times. Fix a tie rule before counting. If \texttt{g u} wins, replace each occurrence with \texttt{gu}, then count again. The pair \texttt{gu a} occurs eight times and can merge into \texttt{gua}. The word \emph{guagua} becomes two \texttt{gua} tokens. A production BPE tokenizer usually applies a learned merge order, with implementation-specific pre-tokenisation, boundary markers and fallback choices \citep{bpe}.}
+{Un ejercicio simplificado de codificación por pares empieza con los caracteres dentro de las palabras. Usa \emph{guagua} tres veces, \emph{guante} una vez y \emph{agua} una vez. Cuenta pares adyacentes y pondera cada palabra por su frecuencia. Tanto \texttt{g u} como \texttt{u a} aparecen ocho veces. Fija una regla de desempate antes del conteo. Si gana \texttt{g u}, reemplaza cada aparición por \texttt{gu} y vuelve a contar. El par \texttt{gu a} aparece ocho veces y puede fusionarse en \texttt{gua}. La palabra \emph{guagua} queda en dos tokens \texttt{gua}. Un tokenizador BPE de producción suele aplicar un orden de fusión aprendido, con pretokenización, marcas de límite y opciones de respaldo propias de su implementación \citep{bpe}.}
+
+\B{A code point and a byte are different units. The precomposed \emph{ó} is one Unicode code point and takes two bytes in UTF-8. The decomposed spelling uses the code point for \emph{o} followed by the combining acute accent and takes three UTF-8 bytes. Both can display the same letter. Before measuring a difference, check whether the tokenizer normalises the two representations. Leave users' text intact in your records even if you normalise a search key.}
+{Un punto de código y un byte son unidades distintas. La \emph{ó} precompuesta es un punto de código Unicode y ocupa dos bytes en UTF-8. La forma descompuesta usa el punto de código de \emph{o} seguido del acento agudo combinante y ocupa tres bytes UTF-8. Ambas pueden mostrar la misma letra. Antes de medir la diferencia, comprueba si el tokenizador normaliza las dos representaciones. Conserva intacto el texto de los usuarios aunque normalices una clave de búsqueda.}
+
+\section{\B{Represent a token and its position}{Representa un token y su posición}}
+
+\B{The token ID tells the model where to look in a table. The row gives a list of numbers called a \term{vector}. The model learns these lists during training. They are called \term{embeddings}. For example, the rows for two items on your menu may end up near each other. A single number in a row usually has no name such as “food” or “price”. The next steps let the model change what the row says about this use of the word.
+
+In the table \(E\), each of the \(d\) places in a row holds one number. If the model needs to tell where a piece came in the order, it can add a list of numbers for its position. The worked example adds the first numbers together and then the second numbers.}
+{El identificador del token le dice al modelo dónde buscar en un cuadro. La fila contiene una lista de números llamada \term{vector}. El modelo aprende esas listas durante el entrenamiento. Se llaman \term{representaciones vectoriales}, o \emph{embeddings}. Por ejemplo, las filas de dos productos de tu menú pueden quedar cerca. Un solo número de la fila rara vez tiene un nombre como «comida» o «precio». Los pasos siguientes permiten que el modelo cambie la información de la fila según cómo se usó la palabra.
+
+En el cuadro \(E\), cada uno de los \(d\) lugares de una fila guarda un número. Para saber dónde iba una pieza en el pedido, el modelo puede sumar una lista de números para su posición. El ejemplo resuelto suma los dos primeros números entre sí y luego los dos segundos.}
+
+\begin{equation}
+ h_t^{(0)}=E[x_t]+P_t .
+ \label{eq:embedding}
+\end{equation}
+\B{One positional design starts by looking up the row for \(x_t\) and adding a position vector \(P_t\) component by component. A toy row \((0.2,0.4)\) at a position with vector \((0.1,0)\) becomes \((0.3,0.4)\). Two positions can then carry different signals for the same word. Other designs incorporate position inside attention instead of adding \(P_t\) at input. For example, rotary position embeddings rotate pairs of query and key coordinates by position-dependent angles \citep{transformer,rope}.}
+{Un diseño posicional busca la fila de \(x_t\) y suma el vector de posición \(P_t\) componente a componente. Una fila didáctica \((0.2,0.4)\) en una posición con vector \((0.1,0)\) pasa a \((0.3,0.4)\). Dos posiciones pueden aportar señales distintas para la misma palabra. Otros diseños incorporan la posición en la atención en vez de sumar \(P_t\) a la entrada. Por ejemplo, las representaciones posicionales rotatorias giran pares de coordenadas de consultas y claves con ángulos que dependen de la posición \citep{transformer,rope}.}
+
+\section{\B{Compute one row of attention}{Calcula una fila de atención}}
+
+\B{Your cashier reads “two beef patties”. The word “two” helps set the amount. The word “beef” helps pick the filling. In “two bottles of juice”, the same number goes with a different item. Nearby pieces give clues about what a piece means here.
+
+A part of the model called an \term{attention head} assigns more weight to some clues than to others. Think of each piece as having three lists of numbers. Its \term{query} says what kind of clue it is looking for. Its \term{key} helps other pieces see if it matches their query. Its \term{value} carries the information it can pass along. The head weighs the values and adds them.
+
+\moremath
+The model starts with a table \(H\), one row per token. It learns three sets of rules for changing each row into a query, a key and a value. The rules are matrices \(W_Q,W_K,W_V\). All three use rows from the same text in \term{self-attention}.}
+{En caja leen «dos patties de carne». «Dos» ayuda a fijar la cantidad. «De carne» ayuda a elegir el relleno. En «dos botellas de jugo», el mismo número acompaña a otro producto. Las piezas cercanas dan pistas sobre lo que significa una pieza en ese lugar.
+
+Una parte del modelo llamada \term{cabeza de atención} da más peso a unas pistas que a otras. Piensa que cada pieza tiene tres listas de números. Su \term{consulta} indica qué tipo de pista busca. Su \term{clave} ayuda a las otras piezas a ver si coincide con su consulta. Su \term{valor} lleva la información que puede pasarles. La cabeza da peso a los valores y los suma.
+
+\moremath
+El modelo parte de un cuadro \(H\), con una fila por token. Aprende tres reglas para convertir cada fila en consulta, clave y valor. Las reglas son las matrices \(W_Q,W_K,W_V\). En la \term{autoatención}, las tres usan filas del mismo texto.}
+\begin{align}
+ Q&=HW_Q,\quad K=HW_K,\quad V=HW_V,\notag\\
+ O&=\softmax\!\left(\frac{QK^\top}{\sqrt{d_k}}+M\right)V .
+ \label{eq:attention}
+\end{align}
+\B{First, make the query, key and value tables by multiplying \(H\) by the three learned matrices. Next, match a query with each key. Multiply the first numbers together, then the second numbers, and so on. Add those products. This is a \term{dot product}. Divide by \(\sqrt{d_k}\), where \(d_k\) is the length of each query or key list. That keeps the scores from getting too large as the lists get longer.
+
+The \term{mask} \(M\) says which spots are allowed. Softmax turns each row of scores into shares that add to one. A blocked spot gets weight zero because the mask gives it a score of negative infinity. Give every row at least one spot it can use. Multiply each value by its share and add the results to get a new row \citep{transformer}.}
+{Primero, forma los cuadros de consultas, claves y valores al multiplicar \(H\) por las tres matrices aprendidas. Luego compara una consulta con cada clave. Multiplica los primeros números entre sí, después los segundos y así hasta el final. Suma esos productos. Es el \term{producto escalar}. Divide entre \(\sqrt{d_k}\), donde \(d_k\) es el largo de cada lista de consulta o clave. Esto ayuda a que las puntuaciones no crezcan demasiado si las listas se alargan.
+
+La \term{máscara} \(M\) indica qué lugares se pueden usar. Softmax convierte cada fila en partes que suman uno. Un lugar bloqueado recibe peso cero porque la máscara le da una puntuación de infinito negativo. Deja al menos un lugar disponible en cada fila. Multiplica cada valor por su parte y suma para obtener una nueva fila \citep{transformer}.}
+
+\begin{equation}
+ [\softmax(z)]_j =\frac{\exp(z_j)}{\sum_\ell \exp(z_\ell)}.
+ \label{eq:softmax}
+\end{equation}
+\B{Here \(z_j\) is the score in slot \(j\) of the row \(z\), and \(\ell\) visits every slot in the denominator. Exponentiate each score and divide by the sum of exponentials. Adding a constant to every score cancels from numerator and denominator, so software often subtracts the largest score before exponentiating. Identical unmasked scores get identical weights.}
+{Aquí \(z_j\) es la puntuación en la casilla \(j\) de la fila \(z\), y \(\ell\) recorre todas las casillas del denominador. Aplica la exponencial a cada puntuación y divide por la suma de exponenciales. Sumar la misma constante a todas las puntuaciones se cancela entre numerador y denominador. Por eso el software suele restar la mayor puntuación antes de aplicar la exponencial. Las puntuaciones iguales y permitidas reciben pesos iguales.}
+
+\B{Use “Want | two | patties” as three pieces in a tiny example. When the model is at “two”, it can use “Want” and “two”. It has yet to see “patties”. At “patties”, it can use all three. This rule is a \term{causal mask}. In Figure~\ref{fig:mask}, follow a row from left to right. A cross blocks a spot. A check mark lets it through.}
+{Usa «Quiero | dos | patties» como tres piezas de un ejemplo pequeño. Cuando el modelo está en «dos», puede usar «Quiero» y «dos». Todavía no ha visto «patties». En «patties», ya puede usar las tres. Esta regla es una \term{máscara causal}. En la figura~\ref{fig:mask}, sigue una fila de izquierda a derecha. Una cruz bloquea un lugar. Una marca de verificación lo deja pasar.}
+
+\lab{\B{Three source positions}{Tres posiciones de origen}}
+\B{Use \(d_k=1\), query \(q=1\), keys \(0,\ln 2,\ln 3\) and values \(0,3,6\). The query has just one entry. It equals one, so the dot products equal the keys. At position 3 all three keys are allowed. Use \(\exp\) on the scores. It undoes \(\ln\), so the results are one, two and three. Divide by their sum, six. The shares are \(1/6,2/6,3/6\). Multiply each value by its share and add. The result is \(0(1/6)+3(2/6)+6(3/6)=4\). At position 2, the same query cannot use the last key. Use only the first two \(\exp\) results. Divide them by their sum, three, to get shares \(1/3,2/3,0\). The last share is zero because the mask blocks it. The mix of values now gives 2.}
+{Usa \(d_k=1\), consulta \(q=1\), claves \(0,\ln 2,\ln 3\) y valores \(0,3,6\). La consulta tiene un solo número. Vale uno, así que los productos escalares dan las claves. En la posición 3 se pueden usar las tres. Pulsa \(\exp\) sobre las puntuaciones. Deshace el \(\ln\), así que salen uno, dos y tres. Divide entre su suma, seis. Las partes son \(1/6,2/6,3/6\). Multiplica cada valor por su parte y suma. Da \(0(1/6)+3(2/6)+6(3/6)=4\). En la posición 2, la misma consulta no puede usar la última clave. Usa solo los dos primeros resultados de \(\exp\). Divídelos entre su suma, tres, para obtener \(1/3,2/3,0\). La última parte es cero porque la máscara la bloquea. La mezcla de valores da ahora 2.}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\foreach \row in {1,2,3}{
+ \node[tag,anchor=east] at (-.52,-\row+.5) {\B{Query}{Consulta} \row};
+ \foreach \col in {1,2,3}{
+  \ifnum\col>\row\relax\def\fillcell{softgrey}\def\entry{\(\times\)}
+  \else\def\fillcell{softblue}\def\entry{\(\checkmark\)}\fi
+  \draw[draw=navy,fill=\fillcell] (\col-1,-\row) rectangle (\col,-\row+1);
+  \node at (\col-.5,-\row+.5) {\entry};
+ }
+}
+\foreach \col in {1,2,3}{\node[tag] at (\col-.5,.27) {\B{Key}{Clave} \col};}
+\node[tag,anchor=west] at (3.3,-1.1) {\(\checkmark\) \B{permitted}{permitida}};
+\node[tag,anchor=west] at (3.3,-1.8) {\(\times\) \B{masked}{oculta}};
+\end{tikzpicture}
+\caption{\B{A causal mask allows each query to use the current and earlier positions. Each crossed cell gets zero attention weight, even if the unmasked score would be large.}{Una máscara causal permite a cada consulta usar la posición actual y las anteriores. Cada celda tachada recibe peso cero, aunque la puntuación sin máscara fuese alta.}}
+\label{fig:mask}
+\end{figure}
+
+\B{Both the shop score and the attention example use weighted sums. The shop owner chooses fixed weights for a decision with a stated goal. Attention weights depend on the input and on the head's learned projections. A large attention weight alone gives limited evidence about why a whole model answered as it did. The other heads, value vectors and later layers can change the result.}
+{Tanto la puntuación del local como el ejemplo de atención usan sumas ponderadas. El dueño del negocio elige pesos fijos para una decisión con un objetivo declarado. Los pesos de atención dependen de la entrada y de las proyecciones aprendidas de la cabeza. Un peso de atención alto por sí solo ofrece poca evidencia sobre por qué el modelo completo respondió de cierta manera. Otras cabezas, valores y capas posteriores pueden cambiar el resultado.}
+
+\section{\B{Build a block and read its output}{Construye un bloque y lee su salida}}
+
+\B{Picture several heads reading the order at once. Each can learn to pick up different clues. A \term{block} puts their results side by side and mixes them. Next, a \term{feed-forward network} works on one token's list at a time. It can make the list wider in the middle and then return it to its old width. The block adds each step's change to the list it started with. That path for the old list is called a \term{residual connection}. \term{Normalisation} adjusts the scale of the numbers.
+
+\moremath
+The equations below show a block that normalises the lists before each of its two steps.}
+{Imagina que varias cabezas leen el pedido al mismo tiempo. Cada una puede aprender a captar pistas distintas. Un \term{bloque} coloca sus resultados uno al lado del otro y los mezcla. Luego, una \term{red de propagación hacia delante} trabaja con la lista de un token a la vez. Puede hacerla más larga en el medio y después devolverla a su largo inicial. El bloque suma el cambio de cada paso a la lista con la que empezó. El camino de la lista anterior se llama \term{conexión residual}. La \term{normalización} ajusta la escala de los números.
+
+\moremath
+Estas ecuaciones muestran un bloque que normaliza las listas antes de cada uno de sus dos pasos.}
+\begin{align}
+ U &= H+\mathrm{Attn}(\mathrm{Norm}(H)),\notag\\
+ H_{\mathrm{next}} &= U+\mathrm{FFN}(\mathrm{Norm}(U)).
+ \label{eq:block}
+\end{align}
+\B{Normalise the input \(H\), apply attention and add its change to \(H\) to obtain \(U\). Then normalise \(U\), apply the position-wise feed-forward network \(\mathrm{FFN}\) and add that change to \(U\). These additions require matched shapes. If either sublayer returns all zeros, its residual addition passes the preceding representation through. The original Transformer used a different placement of normalisation. Keep the convention explicit when reading code or diagrams \citep{transformer,xiao}.}
+{Normaliza la entrada \(H\), aplica atención y suma su cambio a \(H\) para obtener \(U\). Después normaliza \(U\), aplica la red \(\mathrm{FFN}\) por posición y suma ese cambio a \(U\). Las sumas requieren dimensiones compatibles. Si una subcapa devuelve solo ceros, su suma residual conserva la representación precedente. El Transformer original colocaba la normalización en otro punto. Identifica la convención al leer código o diagramas \citep{transformer,xiao}.}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=7mm]
+\node[nodebox] (a) {\(H\)\\\B{Input rows}{Filas de entrada}};
+\node[nodebox,fill=softgreen,right=of a] (b) {\B{Norm, attention}{Normalización, atención}};
+\node[nodebox,fill=softgold,right=of b] (c) {\B{Norm, feed-forward}{Normalización, red densa}};
+\node[nodebox,fill=softgrey,right=of c] (d) {\(H_{\mathrm{next}}\)\\\B{Output rows}{Filas de salida}};
+\draw[mainarr] (a)--(b);\draw[mainarr] (b)--node[above,tag]{\(U\)}(c);\draw[mainarr] (c)--(d);
+\draw[mainarr] (a.south) -- ++(0,-.53) -| node[near start,below,tag]{\B{add \(H\)}{suma \(H\)}} (b.south);
+\draw[mainarr] ($(b.east)!.50!(c.west)$) -- ++(0,-.96) -| node[near start,below,tag]{\B{add \(U\)}{suma \(U\)}} (c.south);
+\end{tikzpicture}
+\caption{\B{The lower arrows indicate residual additions at the outputs of the two sublayers. Only attention mixes information across positions in this block.}{Las flechas inferiores indican sumas residuales a la salida de las dos subcapas. Solo la atención mezcla información entre posiciones en este bloque.}}
+\label{fig:block}
+\end{figure}
+
+\B{After the last block, the model gives every possible next piece a score called a \term{logit}. It uses softmax, in Equation~\eqref{eq:softmax}, to turn the scores into chances. When it practises, the saved text shows what came next. When it writes a new reply, a rule picks the next piece. The model adds that piece to the text it has so far and repeats.}
+{Después del último bloque, el modelo le da a cada pieza posible una puntuación llamada \term{logit}. Usa softmax, en la ecuación~\eqref{eq:softmax}, para convertir las puntuaciones en probabilidades. Cuando practica, el texto guardado muestra qué venía después. Cuando escribe una respuesta nueva, una regla elige la pieza siguiente. El modelo añade esa pieza al texto que lleva y repite.}
+
+\lesson{\B{Put the order app to a test}
+{Pon a prueba la aplicación}}
+\B{Vocabulary A uses fewer pieces in the paper exercise. Before you approve a staff trial, have the cashier compare the app's suggestion with made-up orders. Test a request for one patty, a request for two and a message that leaves the number open. Keep the cashier's check in place. If the tool gets the item or count wrong, ask the team to fix it and try again.}
+{El vocabulario A usa menos piezas en el ejercicio en papel. Antes de aprobar una prueba con el personal, pide que comparen en caja lo que propone la aplicación con pedidos inventados. Prueba un pedido de un patty, otro de dos y un mensaje que deje abierta la cantidad. Mantén la confirmación en caja. Si la herramienta se equivoca de producto o cantidad, pide al equipo que lo corrija y vuelve a probar.}
+
+\checklist{
+\item \B{Explain why the same message can take up more slots in the same context window when you change its tokenizer.}{Explicar por qué el mismo mensaje puede ocupar más lugares en la misma ventana de contexto al cambiar de tokenizador.}
+\item \B{Follow a query through scores, masking, weights and a value sum.}{Seguir una consulta por puntuaciones, máscara, pesos y suma de valores.}
+\item \B{Identify the two residual additions in a pre-normalisation block.}{Identificar las dos sumas residuales de un bloque con normalización previa.}}
+\exercises{
+\item \B{Use the two invented tokenizers on the single Spanish row. Calculate fertility for each and give a reason the result might change with another input.}{Usa los dos tokenizadores inventados en la fila de español. Calcula la fertilidad de cada uno y da una razón por la que podría cambiar con otra entrada.}
+\item \B{Compute the masked weights and weighted value at position 1 of the worked attention example.}{Calcula los pesos enmascarados y el valor ponderado en la posición 1 del ejemplo de atención.}
+\item \B{Set every allowed attention score in row 3 to zero before softmax. With values \(0,3,6\), find the output. Explain what happens if every value instead equals 7.}{Fija en cero todas las puntuaciones permitidas de atención de la fila 3 antes de softmax. Con valores \(0,3,6\), halla la salida. Explica qué pasa si todos los valores son 7.}
+\item \B{Explain where in Figure~\ref{fig:block} two token positions can influence each other. Give one operation that acts on each position separately.}{Explica en qué punto de la figura~\ref{fig:block} dos posiciones se pueden influir. Da una operación que actúe por separado en cada posición.}}

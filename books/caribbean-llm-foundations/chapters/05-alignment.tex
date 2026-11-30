@@ -1,0 +1,137 @@
+\chapter{\B{Alignment and regional language}{Alineamiento y lenguas de la región}}
+\label{ch:alignment}
+
+\B{You lead a team at a community centre in Haiti. A person writes \emph{Èske m ka pran dlo jodi a?} They want to know if they can collect water today. The approved notice reads, “Water collection is planned for today. The hours will be announced later.” One draft sounds natural but says to come at nine. The other says collection is planned for today and asks the person to check the time with the water team.
+
+You choose the example your team uses to teach the assistant how to reply. The water team sets the collection time. Decide which draft you would approve and what you would ask a speaker of Haitian Creole to check before using it.}
+{Diriges un equipo en un centro comunitario de Haití. Una persona escribe \emph{Èske m ka pran dlo jodi a?} Quiere saber si puede recoger agua hoy. El aviso aprobado dice: «Está previsto repartir agua hoy. El horario se anunciará más tarde». Un borrador suena natural, pero dice que vaya a las nueve. El otro dice que está previsto repartir agua hoy y le pide a la persona que consulte la hora con el equipo de agua.
+
+Tú eliges el ejemplo que usará tu equipo para enseñar al asistente a responder. El equipo de agua fija la hora de recogida. Decide qué borrador aprobarías y qué le pedirías revisar a una persona que hable criollo haitiano.}
+
+\section{\B{Demonstrate the behaviour you want}{Muestra el comportamiento que buscas}}
+
+\B{Think of a new worker learning how to answer at the centre. Show them the question, the approved notice and a reply you would send. Your practice reply in English could read, “Water collection is planned for today. The notice gives no time. Please check with the water team for the hours.” The middle sentence in Haitian Creole is \emph{Avi a pa bay lè pou pran dlo}. Ask a speaker of Haitian Creole to review the full wording before you use it at the centre.
+
+When you give a model questions with replies you chose and train it on those replies, you are doing \term{supervised fine-tuning}, or SFT. It can teach the model how to respond to an instruction \citep{instruct,mit}.}
+{Imagina que alguien nuevo aprende a responder en el centro. Muéstrale la pregunta, el aviso aprobado y una respuesta que sí enviarías. Tu respuesta de práctica en español podría decir «Está previsto repartir agua hoy. El aviso no indica la hora. Consulta el horario con el equipo de agua». La frase del medio en criollo haitiano es \emph{Avi a pa bay lè pou pran dlo}. Pide a una persona que hable criollo haitiano que revise el texto completo antes de usarlo en el centro.
+
+Cuando le das al modelo preguntas con respuestas que tú elegiste y lo entrenas con esas respuestas, haces un \term{ajuste fino supervisado}, o SFT. Puede enseñarle cómo responder a una instrucción \citep{instruct,mit}.}
+
+\moremath
+\B{Score the model on the pieces of the reply you chose. You already know the question, so leave its pieces out of the score. Add up the penalties and divide by how many reply pieces you counted.}
+{Puntúa al modelo con las piezas de la respuesta que elegiste. Ya conoces la pregunta, así que deja sus piezas fuera de la cuenta. Suma las penalizaciones y divide entre la cantidad de piezas de respuesta que contaste.}
+
+\begin{equation}
+ \mathcal L_{\mathrm{SFT}}
+ =-\frac{1}{M}\sum_{(x,y)}\sum_{t=1}^{|y|}
+       \ln p_\theta(y_t\mid x,y_{<t}).
+ \label{eq:sft}
+\end{equation}
+\B{The outer sum visits each training pair. The inner sum visits its target tokens. \(x\) is the prompt, \(y\) the target, \(|y|\) its length and \(M\) the total number of target tokens across pairs. Average the penalties over those tokens. This convention masks prompt tokens from the loss. For two target tokens with probability \(1/2\) each, the mean penalty is \(\ln 2\). An implementation that averages each example first would weight short examples differently. Inspect the training mask and denominator when reproducing results.}
+{La suma exterior recorre cada par de entrenamiento. La interior recorre sus tokens objetivo. \(x\) es la instrucción, \(y\) el objetivo, \(|y|\) su longitud y \(M\) el total de tokens objetivo en todos los pares. Promedia las penalizaciones de esos tokens. Esta convención excluye los tokens de la instrucción de la pérdida. Para dos tokens objetivo con probabilidad \(1/2\) cada uno, la penalización media es \(\ln 2\). Una implementación que promedie cada ejemplo primero daría otro peso a los ejemplos cortos. Inspecciona la máscara y el denominador al reproducir resultados.}
+
+\B{Give the model several kinds of practice. One notice lists a time. One leaves it out. Two notices may disagree. Someone may ask for help that the centre cannot give. If every sample reply names a time, the model never sees how to leave the time open. Keep a later bulletin and some different ways of asking for your final check.}
+{Dale al modelo varios tipos de práctica. Un aviso indica la hora. Otro no la da. Dos avisos pueden contradecirse. Alguien puede pedir una ayuda que el centro no ofrece. Si toda respuesta de ejemplo da una hora, el modelo nunca ve cómo dejarla sin confirmar. Guarda un boletín posterior y otras formas de preguntar para la prueba final.}
+
+\subsection{\B{Adjust fewer parameters with a low-rank update}{Ajusta menos parámetros con una actualización de rango bajo}}
+
+\B{The model has tables full of settings. You can change all the weights you chose to train. You can also add a small set of settings and leave the old table fixed. This saves work on the settings you train.
+
+\moremath
+\term{Low-rank adaptation}, or LoRA, builds a change to a large table by multiplying two smaller tables. Add that change to the old table. The old weights stay fixed while you train the two new tables \citep{lora}.}
+{El modelo tiene cuadros llenos de ajustes. Puedes cambiar todos los pesos que elegiste entrenar. También puedes añadir un grupo pequeño de ajustes y dejar fijo el cuadro anterior. Así hay menos ajustes que entrenar.
+
+\moremath
+La \term{adaptación de rango bajo}, o LoRA, crea un cambio para un cuadro grande al multiplicar dos cuadros más pequeños. Suma ese cambio al cuadro anterior. Los pesos antiguos quedan fijos mientras entrenas los dos cuadros nuevos \citep{lora}.}
+\begin{equation}
+ W_{\mathrm{adapted}}=W_0+\frac{\alpha}{r}BA,\qquad
+ A\in\RR^{r\times d_{\mathrm{in}}},\quad B\in\RR^{d_{\mathrm{out}}\times r}.
+ \label{eq:lora}
+\end{equation}
+\B{A frozen base matrix \(W_0\) has \(d_{\mathrm{out}}\) rows and \(d_{\mathrm{in}}\) columns. The thin matrix \(A\) projects into \(r\) dimensions, and \(B\) projects back to the output width. Their product has the shape of \(W_0\) and rank at most \(r\). \(\alpha/r\) scales the update. For a \(512\)-by-\(512\) matrix and \(r=8\), full tuning of that matrix uses \(262{,}144\) trainable numbers. The two factors use \(8(512+512)=8{,}192\). This count concerns the chosen matrix only. The full model's weights and activations still need memory.}
+{Una matriz base fija \(W_0\) tiene \(d_{\mathrm{out}}\) filas y \(d_{\mathrm{in}}\) columnas. La matriz delgada \(A\) proyecta a \(r\) dimensiones y \(B\) vuelve al ancho de salida. Su producto tiene la forma de \(W_0\) y rango como máximo \(r\). \(\alpha/r\) escala la actualización. Para una matriz de \(512\) por \(512\) y \(r=8\), ajustar toda la matriz usa \(262\,144\) números entrenables. Los dos factores usan \(8(512+512)=8\,192\). El conteo solo corresponde a esa matriz. Los pesos y las activaciones del modelo completo todavía requieren memoria.}
+
+\section{\B{Collect a preference with reasons}{Recoge una preferencia con sus razones}}
+
+\B{At your centre, put two replies side by side. Ask the reviewers to check whether each reply sticks to the notice and whether people can understand it. Then ask which reply they would choose, and why. Save the replies and the choice. These records are called \term{preference data}. Give reviewers time to do the work and let them mark a tie, a vague question or two bad answers. Their choice reflects the rules you gave them.}
+{En tu centro, pon dos respuestas una al lado de la otra. Pide a quienes revisan que comprueben si cada respuesta se ajusta al aviso y si la gente puede entenderla. Luego pregúntales cuál elegirían y por qué. Guarda las respuestas y la elección. Estos registros se llaman \term{datos de preferencias}. Da tiempo para revisar y permite marcar un empate, una pregunta poco clara o dos respuestas malas. Su elección refleja las reglas que les diste.}
+
+\begin{figure}[htbp]\centering
+\flow{\B{Same prompt and evidence}{Misma entrada y evidencia}}{\B{Two draft responses}{Dos respuestas preliminares}}{\B{Review claims and language}{Revisa afirmaciones e idioma}}{\B{Choose, tie or escalate}{Elige, empata o remite}}
+\caption{\B{Review each reply against the notice it had. A reply can sound natural and score lower because it invents a collection time.}{Revisa cada respuesta con el aviso que tenía. Una respuesta puede sonar natural y recibir menos puntos porque inventa una hora de recogida.}}
+\label{fig:preferences}
+\end{figure}
+
+\B{A \term{reward model} learns to score replies from examples of what people preferred. A higher score means it predicts that people are more likely to choose the reply under those rules.
+
+\moremath
+\(r_\phi(x,y)\) is its score for answer \(y\) to question \(x\). The symbol \(\phi\) stands for the reward model's settings. \(y^+\) is the reply a reviewer preferred. \(y^-\) is the other reply. The next equation turns the gap between their scores into a chance.}
+{Un \term{modelo de recompensa} aprende a puntuar respuestas con ejemplos de las que la gente prefirió. Una puntuación mayor significa que predice que la gente tiene más probabilidad de elegir esa respuesta con esas reglas.
+
+\moremath
+\(r_\phi(x,y)\) es su puntuación para la respuesta \(y\) a la pregunta \(x\). El símbolo \(\phi\) representa los ajustes del modelo de recompensa. \(y^+\) es la respuesta que prefirió quien revisó. \(y^-\) es la otra. La ecuación convierte la diferencia entre sus puntuaciones en una probabilidad.}
+\begin{equation}
+ P_\phi(y^+\succ y^-\mid x)=
+ \sigma\!\left(r_\phi(x,y^+)-r_\phi(x,y^-)\right),
+ \qquad \sigma(u)=\frac{1}{1+\exp(-u)} .
+ \label{eq:preference}
+\end{equation}
+\B{Subtract the second score from the first and apply the sigmoid \(\sigma\), which takes a real number and returns a value strictly between zero and one. Equal scores give \(0.5\). A difference of \(\ln 3\) gives \(1/(1+1/3)=0.75\). The score difference concerns preferences in the training comparison. It does not measure factual confidence for an individual claim \citep{instruct,dpo}.}
+{Resta la segunda puntuación de la primera y aplica la función sigmoide \(\sigma\), que toma un número real y devuelve un valor estrictamente entre cero y uno. Puntuaciones iguales dan \(0.5\). Una diferencia de \(\ln 3\) da \(1/(1+1/3)=0.75\). La diferencia se refiere a preferencias en la comparación de entrenamiento. La confianza factual de una afirmación requiere otra medida \citep{instruct,dpo}.}
+
+\section{\B{Compare reward optimisation and direct preferences}{Compara optimización de recompensa y preferencias directas}}
+
+\B{You can teach the assistant from people's choices in two ways. One way uses a reward model to score new replies, then trains the assistant to get better scores. This is \term{reinforcement learning from human feedback}, or RLHF. The other way uses the pairs of replies to train the assistant directly.
+
+\moremath
+The \term{policy} is the list of chances the assistant gives to different replies for a question. Write \(\pi_\theta\) for the policy you are training and \(\pi_0\) for its fixed starting point, the reference policy. A common version of RLHF rewards better scores and subtracts a penalty for moving away from that starting point. \(\beta\) controls how much that penalty counts \citep{instruct,dpo}.}
+{Puedes enseñar al asistente con las elecciones de las personas de dos maneras. Una usa un modelo de recompensa para puntuar respuestas nuevas y luego entrena al asistente para obtener mejores puntuaciones. Se llama \term{aprendizaje por refuerzo con retroalimentación humana}, o RLHF. La otra usa los pares de respuestas para entrenar al asistente de forma directa.
+
+\moremath
+La \term{política} es la lista de probabilidades que el asistente da a distintas respuestas para una pregunta. Escribe \(\pi_\theta\) para la política que entrenas y \(\pi_0\) para su punto de partida fijo, la política de referencia. Una versión común de RLHF premia mejores puntuaciones y resta una penalización por alejarse del punto de partida. \(\beta\) controla cuánto pesa esa penalización \citep{instruct,dpo}.}
+\begin{equation}
+ J(\theta)=\E_{x\sim\mathcal D,\,y\sim\pi_\theta(\cdot\mid x)}[r_\phi(x,y)]
+ -\beta\,\E_{x\sim\mathcal D}\big[D_{\mathrm{KL}}(\pi_\theta(\cdot\mid x)\Vert\pi_0(\cdot\mid x))\big].
+ \label{eq:rlhf}
+\end{equation}
+\B{The first \(\E\) means take an average. Draw questions from a set with chances \(\mathcal D\). Draw replies using the policy you are training. Take the average reward for those draws. The second \(\E\) takes the average of the penalty over questions. The penalty is called \term{KL divergence}. For reply chances \(p\) and \(q\), take each reply with \(p(y)>0\) and multiply its chance \(p(y)\) by \(\ln[p(y)/q(y)]\). Add those terms. This version assumes that \(q\) gives each of those replies some chance. The penalty is zero when the two lists match. A larger \(\beta\) makes the starting point count more. If the reward gives a high score to a made-up time, you still have to fix the reward.}
+{La primera \(\E\) significa tomar un promedio. Saca preguntas según una lista de probabilidades \(\mathcal D\). Saca respuestas según la política que entrenas. Promedia las recompensas. La segunda \(\E\) promedia la penalización entre las preguntas. Se llama \term{divergencia KL}. Para probabilidades de respuesta \(p\) y \(q\), toma cada respuesta con \(p(y)>0\) y multiplica su probabilidad \(p(y)\) por \(\ln[p(y)/q(y)]\). Suma esos términos. Esta versión supone que \(q\) le da alguna probabilidad a cada una de esas respuestas. La penalización es cero cuando las dos listas coinciden. Una \(\beta\) mayor le da más peso al punto de partida. Si la recompensa puntúa bien una hora inventada, aún tienes que corregirla.}
+
+\B{\term{Direct preference optimisation}, or DPO, learns from the pairs you marked as preferred and rejected. It compares what the new model would say with what the fixed starting model would say. It aims to improve the chance of the preferred reply relative to the rejected one, compared with the starting point. It does this without training a separate model to score the replies. In the equation, \(u\) is the score for the pair and \(\ell_{\mathrm{DPO}}\) is its training penalty \citep{dpo}.}
+{La \term{optimización directa de preferencias}, o DPO, aprende de los pares que marcaste como preferido y rechazado. Compara lo que diría el modelo nuevo con lo que diría el modelo fijo de partida. Busca mejorar la probabilidad de la respuesta preferida frente a la rechazada, con respecto al punto de partida. Lo hace sin entrenar otro modelo para puntuar las respuestas. En la ecuación, \(u\) es la puntuación del par y \(\ell_{\mathrm{DPO}}\) su penalización de entrenamiento \citep{dpo}.}
+\begin{align}
+ u &= \beta\!\left[
+ \ln\frac{\pi_\theta(y^+\mid x)}{\pi_0(y^+\mid x)}
+ -\ln\frac{\pi_\theta(y^-\mid x)}{\pi_0(y^-\mid x)}
+ \right],\notag\\
+ \ell_{\mathrm{DPO}}&=-\ln\sigma(u).
+ \label{eq:dpo}
+\end{align}
+\B{For each answer, divide its current probability by its reference probability and take the log. Subtract the rejected answer's log-ratio from the preferred one's, multiply by \(\beta\), then apply the sigmoid and the negative log. If the current policy gives \(0.6\) and \(0.3\) to the two answers and the reference gives \(0.4\) to each, their ratios are \(1.5\) and \(0.75\). With \(\beta=1\), the difference of the logs is \(\ln 2\), the sigmoid is \(2/3\) and the loss is \(\ln(3/2)\), about \(0.4055\). The loss favours improving the preferred answer's ratio relative to the rejected answer's.}
+{Para cada respuesta, divide su probabilidad actual por la de referencia y calcula el logaritmo. Resta el logaritmo del cociente de la respuesta rechazada del logaritmo del cociente de la preferida, multiplica por \(\beta\) y aplica la sigmoide y el logaritmo negativo. Si la política actual da \(0.6\) y \(0.3\) a las dos respuestas y la referencia da \(0.4\) a cada una, sus razones son \(1.5\) y \(0.75\). Con \(\beta=1\), la diferencia es \(\ln 2\), la sigmoide vale \(2/3\) y la pérdida es \(\ln(3/2)\), cerca de \(0.4055\). La pérdida favorece mejorar la razón de la preferida en relación con la rechazada.}
+
+\B{Think about what your rules teach. If reviewers always choose replies in formal English, the model may learn to answer in English even when the person asks for Haitian Creole. Keep separate notes on language and on whether the answer matches the notice. Get a person who knows the language to look at the examples. A model used to check its own writing can miss the same problems twice.}
+{Piensa qué enseñan tus reglas. Si quienes revisan siempre eligen respuestas en inglés formal, el modelo puede aprender a contestar en inglés aunque la persona pida criollo haitiano. Anota por separado el idioma y si la respuesta coincide con el aviso. Pide a alguien que conozca el idioma que mire los ejemplos. Un modelo que revisa su propia redacción puede pasar por alto el mismo problema dos veces.}
+
+\section{\B{Look for errors by group and by task}{Busca errores por grupo y por tarea}}
+
+\B{For a fictional audit, suppose 18 of 20 formal English tasks meet the acceptance rubric and 3 of 5 Jamaican Creole tasks do. The overall result is 21 of 25, or 84\%. The subgroup rates are 90\% and 60\%. These five Creole tasks do not establish a population rate. The counts give a reason to inspect the errors and expand the matched test, keeping task difficulty and source availability comparable. A single new successful Creole case would give 4 of 6, about 67\%, which shows how much a small sample can move.}
+{En una auditoría ficticia, supón que 18 de 20 tareas en inglés formal y 3 de 5 en criollo jamaicano cumplen el criterio. El total es 21 de 25, o 84\%. Las tasas por grupo son 90\% y 60\%. Cinco tareas en criollo no establecen una tasa poblacional. Los conteos dan motivo para inspeccionar errores y ampliar la prueba emparejada con dificultad y fuentes comparables. Un solo caso nuevo exitoso en criollo daría 4 de 6, cerca de 67\%, lo que muestra cuánto puede variar una muestra pequeña.}
+
+\B{To check whether the wording caused a miss, ask the same question two ways. In Puerto Rico you could ask \emph{¿A qué hora pasa la guagua?} and then ask with \emph{autobús} in place of \emph{guagua}. Give the model the same timetable both times. Check which route and time it gives. Score the language and the facts separately. Let reviewers mark a question as unclear and count those cases when you report how often the model held back.}
+{Para saber si la forma de preguntar causó un error, haz la misma pregunta de dos maneras. En Puerto Rico puedes preguntar \emph{¿A qué hora pasa la guagua?} y luego cambiar \emph{guagua} por \emph{autobús}. Dale al modelo el mismo horario las dos veces. Comprueba qué ruta y hora da. Puntúa por separado el idioma y los datos. Permite marcar una pregunta como poco clara y cuenta esos casos cuando informes con qué frecuencia el modelo se guardó una respuesta.}
+
+\lesson{\B{Approve an example for the team}
+{Aprueba un ejemplo para el equipo}}
+\B{Approve the draft that reports the planned day, leaves the hour open and sends the person to the water team. Ask a speaker to check how it reads in Haitian Creole. Add a second training example where an approved notice gives a time, so the assistant gets practice with both cases. If the water team changes the schedule, update the notice the assistant reads.}
+{Aprueba el borrador que indica el día previsto, deja la hora sin confirmar y le dice a la persona que consulte al equipo de agua. Pide a una persona que hable criollo haitiano que revise cómo suena. Añade otro ejemplo de entrenamiento con un aviso aprobado que sí da la hora, para practicar los dos casos. Si el equipo de agua cambia el horario, actualiza el aviso que lee el asistente.}
+
+\checklist{
+\item \B{Separate a demonstration, a comparison and a deployment rule.}{Distinguir una demostración, una comparación y una regla de uso.}
+\item \B{Explain the reference policy in RLHF and DPO.}{Explicar la política de referencia en RLHF y DPO.}
+\item \B{Report language-specific counts with their denominators and task limits.}{Informar conteos por idioma con sus denominadores y límites.}}
+\exercises{
+\item \B{A reward model assigns identical scores to two candidates. What is the implied preference probability?}{Un modelo de recompensa asigna puntuaciones iguales a dos candidatas. ¿Qué probabilidad de preferencia implica?}
+\item \B{Use \(d_{\mathrm{in}}=256\), \(d_{\mathrm{out}}=512\) and \(r=4\). Count the LoRA factors and full matrix parameters.}{Usa \(d_{\mathrm{in}}=256\), \(d_{\mathrm{out}}=512\) y \(r=4\). Cuenta los parámetros de los factores LoRA y los de la matriz completa.}
+\item \B{In the DPO example, swap which response is preferred. Find the new logit, sigmoid and loss.}{En el ejemplo DPO, intercambia cuál respuesta es preferida. Halla el nuevo logit, la sigmoide y la pérdida.}
+\item \B{A fluent water notice reply invents a time. A terse answer uses the supported facts. Write the preference judgement and describe a follow-up test.}{Una respuesta fluida a un aviso de agua inventa una hora. Otra breve usa los hechos respaldados. Escribe el juicio de preferencia y una prueba posterior.}}
