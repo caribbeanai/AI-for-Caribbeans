@@ -4,6 +4,8 @@
 
 # AI for Caribbeans
 
+<img src="assets/ai-for-caribbeans-cover.png" alt="AI for Caribbeans cover by Adrian Dunkley" width="360" />
+
 A practical learning repository that teaches Artificial Intelligence, Machine Learning, Large Language Models, and Generative AI through Caribbean examples. Every dataset, story, prompt, and project is rooted in our region. The goal is simple: give every Caribbean person, from a kid in Kingston to a retiree in Grenada, the tools to use AI for real life and real work.
 
 **Created by the AI Boss, Adrian Dunkley.**
