@@ -1,5 +1,7 @@
 # Side hustle playbook
 
+*By Adrian Dunkley*
+
 A short, honest playbook.
 
 ## Step 1, pick a niche

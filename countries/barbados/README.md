@@ -1,6 +1,8 @@
 # Barbados
 
-Country profile for AI for Caribbeans.
+*By Adrian Dunkley*
+
+[Try the local AI Playbook exercise and check the country sources](https://github.com/caribbeanai/The-AI-Playbook/tree/main/countries/barbados).
 
 ## Quick facts
 
@@ -23,7 +25,7 @@ A small sample of common phrases:
 - Cheese on bread -> mild exclamation
 - Bare -> a lot of
 
-## Five facts you should know
+## Local background
 
 - Rihanna is Bajan. Mia Mottley is the prime minister.
 - Barbados became a republic in 2021, removing the British monarch as head of state.
@@ -41,5 +43,4 @@ datasets/barbados_arrivals.csv, datasets/tourism_reviews.csv.
 ## Try this
 
 Open one of the [applications](../../applications) and adapt it to Barbados.
-A good starter: pick a tourism, climate, or finance project, swap the place names
-and exchange rates, and run it on local data you can collect in a week.
+Choose a tourism, climate or finance question. Check the source date, coverage, currency and units. Compare one local observation with the practice data and explain what you would need before using the result.

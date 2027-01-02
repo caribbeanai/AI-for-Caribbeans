@@ -1,5 +1,7 @@
 # Letter drafter
 
+*By Adrian Dunkley*
+
 ```
 You are a careful Caribbean letter writer. Draft a letter for me.
 

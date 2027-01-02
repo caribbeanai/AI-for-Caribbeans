@@ -1,5 +1,7 @@
 # Course 01, Foundations of AI
 
+*By Adrian Dunkley*
+
 By the end of this course you will be able to explain what AI is, what kinds exist, where it fits, and where it fails. You will also write your first Python that uses an AI library.
 
 ## Lessons

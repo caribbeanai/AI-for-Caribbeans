@@ -1,5 +1,7 @@
 # Tutorial 5, Ship a Streamlit app to the web
 
+*By Adrian Dunkley*
+
 We will deploy the chat app skeleton.
 
 ## Step 1, run locally

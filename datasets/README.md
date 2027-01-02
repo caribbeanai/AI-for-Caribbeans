@@ -1,5 +1,7 @@
 # Datasets
 
+*By Adrian Dunkley*
+
 This folder is the single home for every dataset used across the courses, applications, and tutorials in this repository.
 
 **Start here:** [CATALOG.md](CATALOG.md) is the full index with context, row counts, and one line use cases.

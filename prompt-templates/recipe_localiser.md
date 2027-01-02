@@ -1,5 +1,7 @@
 # Recipe localiser
 
+*By Adrian Dunkley*
+
 ```
 Localise this recipe for cooking in [COUNTRY] using ingredients I can buy at
 a regular supermarket or local market.

@@ -1,5 +1,7 @@
 # Capstone case study template
 
+*By Adrian Dunkley*
+
 One page. Be specific. Be honest.
 
 ## Title

@@ -1,5 +1,7 @@
 # AI for Kids (ages 7 to 12)
 
+*By Adrian Dunkley*
+
 Welcome, young captain. AI is just a clever helper that learns from examples. You teach it, and it gets better. This guide turns AI into games and stories you know.
 
 ## What you will learn

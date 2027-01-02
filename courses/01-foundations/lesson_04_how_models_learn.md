@@ -1,5 +1,7 @@
 # Lesson 4, How models learn
 
+*By Adrian Dunkley*
+
 Most ML follows the same loop.
 
 1. **Get data.** Lots of examples.

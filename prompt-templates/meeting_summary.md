@@ -1,5 +1,7 @@
 # Meeting summary
 
+*By Adrian Dunkley*
+
 ```
 You are a careful note taker for a [INDUSTRY] team in [COUNTRY].
 Summarise the following meeting transcript into the structure below.

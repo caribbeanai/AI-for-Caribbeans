@@ -21,3 +21,5 @@ Look up authoritative facts about Caribbean countries using the bundled dataset.
 ## Output format
 
 Bulleted facts, then a one paragraph summary.
+
+<!-- Author: Adrian Dunkley -->

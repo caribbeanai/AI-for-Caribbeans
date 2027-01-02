@@ -1,0 +1,1096 @@
+{
+  "author": "Adrian Dunkley",
+  "repository": "https://github.com/caribbeanai/AI-for-Caribbeans",
+  "edition": "2027-01-02",
+  "base_revision": "669899a3dd8897d2670f49c83abe285387e49b57",
+  "files": {
+    ".gitignore": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "68ef34f3ec58d96b0ba244349eda712d11b2f38c"
+    },
+    "AUTHORS.md": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "c1cc562bcd94166668aecb59d8cc234b5cfb5efd"
+    },
+    "LICENSE": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "cafc4461108a66b670bcfb762c33536b1507d846"
+    },
+    "README.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "a7c5cae49fc121dc298bcbc3e7084b8bc08a335d47d4cb12390965de6808d53b"
+    },
+    "applications/README.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "792a051e5f0539f2123f6311bc508d7046d595681d1aab52717db2c2a3fbe23d"
+    },
+    "applications/agriculture/README.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "40b4e96d84587200b23fac2d81ae9ad88e9521f50bf987bada5723171836a691"
+    },
+    "applications/agriculture/market_price_alert.py": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "876d0a1493ec358e2f0cc6ef28a11c7788babadb"
+    },
+    "applications/agriculture/pest_id_prompt.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "e26ab5e3b33c512cf6f3876cbf069614155449f6dc84b37b0ee3413cb55e5b7b"
+    },
+    "applications/agriculture/yield_predictor.py": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "d21ad901e3789d7edef2731af79f3d7e27ed5bba"
+    },
+    "applications/climate-change/README.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "4690b022e6a6185e4ada532424db5b193d34609062998722595415485b27c439"
+    },
+    "applications/climate-change/hurricane_intensity.py": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "288fab01a9c8009fd696a6fa5478abc3f2edda53"
+    },
+    "applications/climate-change/reef_bleaching_risk.py": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "23da9e05cae9a42fb11743fd868e919135485852"
+    },
+    "applications/climate-change/sea_level_trend.py": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "94ffeefd689458d1bb7b6c1666b8b4a0704b975f"
+    },
+    "applications/disaster-preparedness/README.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "8815c0dfad8b67fbc46889d8158f73648ad465f8a34be9f9546e2d579cc5dd6c"
+    },
+    "applications/disaster-preparedness/damage_assessment_prompt.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "9f088390a695e16ac3d4f124fd4bcc630514345a87d022a11a5f261fd7835a5e"
+    },
+    "applications/disaster-preparedness/evacuation_router.py": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "94a2fc605f451e22f34dd3d24de93d3d17b14252"
+    },
+    "applications/disaster-preparedness/shelter_demand_forecast.py": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "7f108774c09c297010d790dd1fdb4f4696b3fe2a"
+    },
+    "applications/education/README.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "0c56d37f7b63c306b6b17a1367a85518f0bf2402a87e43275e5d03f7e0590c09"
+    },
+    "applications/education/csec_question_generator.py": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "19a40a0e3cffa6cd551e013b664750ae42aa2fda"
+    },
+    "applications/education/marking_assistant_prompt.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "1c302d102e6b9cd5f1b45eac2d732ddf8c2b00e8d9b155c168e1cbf663a470f9"
+    },
+    "applications/education/reading_buddy_prompt.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "e93fc93b15c82c1c5963a66f0ab29cff91afc512ee486abac3c2143a9bb11a7c"
+    },
+    "applications/entrepreneurship/README.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "cccc5c1d08bd1852c349ad6f98f584efef3c57dade0c94303cf9a4d40dd6b7c2"
+    },
+    "applications/entrepreneurship/content_calendar_prompt.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "a480b286ce251542d5bb974d3af06ecde9eb7abacedf41fb97916350ba3e5ef1"
+    },
+    "applications/entrepreneurship/pricing_calculator.py": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "71546a454bd072d0eeabefb1a256f421c7e99e69"
+    },
+    "applications/entrepreneurship/whatsapp_bot_starter.py": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "ef8f38e94c7596231166efcfaa95f3c88b55c57f"
+    },
+    "applications/health/README.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "0da005e0e14150e804a8cb61b5ab61118c31a72bb6ab81c317bc280b06847050"
+    },
+    "applications/health/dengue_forecast.py": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "3b671d40872f9dd37962441a95089394a5255934"
+    },
+    "applications/health/diabetes_risk.py": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "4352c25adb782a8ba47b62f6bfff449ce2f2adc8"
+    },
+    "applications/health/mental_health_companion_prompt.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "1889256579abed3038dc058b3ffd09af1c9439f73b38f4aed86b822a0e06f302"
+    },
+    "applications/personal-finance/README.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "19e46fc734c6cc95e0d656bb6351c9074ba01b4afad0fdb9641834258dfca359"
+    },
+    "applications/personal-finance/budget_assistant.py": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "91f0a02609799f011da57a71cb2c1521af461526"
+    },
+    "applications/personal-finance/remittance_optimiser.py": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "d5588c5b571ffeab94cad62527458cacdfa3ee6b"
+    },
+    "applications/personal-finance/savings_goal_simulator.py": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "4e36f9a7a9f406c37b26c4b14a21c6daccc56bbd"
+    },
+    "applications/tourism/README.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "73b08c722b03eed250f8f4ea924ea360ddfc85f1873a3e14c835cc94d6669d4a"
+    },
+    "applications/tourism/arrivals_forecast.py": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "c59f54779e30a53d8316213a9bba8861d9e8873b"
+    },
+    "applications/tourism/dynamic_pricing.py": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "1e4f66c751f6cfdd862c8508d2a21d8e5e7890d7"
+    },
+    "applications/tourism/itinerary_generator_prompt.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "5d28b644c06c7f25d473eca0de7cd0687eee1619e288b12cf301b3973086bcff"
+    },
+    "applications/tourism/review_sentiment.py": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "7c9c8f90c778227f3545eff622531d9b154418d4"
+    },
+    "assets/ai-for-caribbeans-cover.png": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "ff290103dccd139781c863fe629e80f5bad6af45"
+    },
+    "assets/hero.svg": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "0313e32deb73d47072c2980f1bc93355b8926a732d0f96b9fb9a01a0a836791e"
+    },
+    "audiences/kids/README.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "997729923d6abeb8441650a7a7e2ec297213c3edc1fcc207fcd54c31f32038b7"
+    },
+    "audiences/kids/kids_mango_sorter.py": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "7b175028d4a856d34e94a5d3b28f33ef241b3108"
+    },
+    "audiences/retirees/README.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "3f35e9296cde9b625c44961b7b6ec8ff48c3ef2d52e0ded6d7f8a2e1c045b553"
+    },
+    "audiences/teens/README.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "458c1d4c53657487023abfeef956679861fa0f7703575f2c46be9cd22813a4b3"
+    },
+    "audiences/teens/csec_study_buddy.py": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "34618c2b3b7f6dbb4ad11f239e74dec715cf5846"
+    },
+    "audiences/teens/first_model.py": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "c0672c017cc6a8b1b04b5952b4c7235a7bae35e9"
+    },
+    "audiences/teens/python_quickstart.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "5adaa92832acea386d71e05fdad0fbc4c2542e5a07dcae6724bd14010d10ef9b"
+    },
+    "audiences/teens/reggae_soca_classifier.py": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "5018930e8ef61caee266daa4c5f3c3f01c495cdd"
+    },
+    "audiences/teens/text_basics.py": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "9cb7fd20c31a9a565931317c043d4d3272f8bb61"
+    },
+    "audiences/working-professionals/README.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "f43339d0ba187747aeac3badcf9600f620e997e27c4e87989abf6b8960a234f6"
+    },
+    "audiences/working-professionals/ai_use_policy_template.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "7b63dade348a1e1ffcbf8d8ff3261c76552bb9414522c451c1ab46f5519c5654"
+    },
+    "audiences/working-professionals/role_recipes.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "a8b853ed8522776202cff9cfc1f2cbcfc8f7f5105134109f8212eeb5864f1272"
+    },
+    "audiences/young-adults/README.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "83c84ea4fa548eb138c6c1c2287172c32f86b103be9547fc576dfada26568041"
+    },
+    "audiences/young-adults/job_targets.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "18279aa5f1c8ed9c668553a84d2f2dbd35bd8656b2054ced6e9ce56e77567d38"
+    },
+    "audiences/young-adults/side_hustle_playbook.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "98ad2b595f92162d712f23b24fdac05bf00df15b4862e48d9080cba8912dbe33"
+    },
+    "books/caribbean-llm-foundations/Caribbean-Foundations-of-Large-Language-Models-EN.pdf": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "c200fdfab48ef2ce9f0d02c0614f93b8704b4bee"
+    },
+    "books/caribbean-llm-foundations/Fundamentos-Caribenos-de-los-Grandes-Modelos-de-Lenguaje-ES.pdf": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "2172c16c01bed8baf96efdaff21d40839a66d167"
+    },
+    "books/caribbean-llm-foundations/README.md": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "5c64d7152b0f4b8341b3890c19292650c06bffb9"
+    },
+    "books/caribbean-llm-foundations/REVIEW.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "5d2ffbfeb1ab14f6ee1f0ac3594835c7a3c1dee6763810fb40696eae0e29aa97"
+    },
+    "books/caribbean-llm-foundations/SHA256SUMS": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "ac2d5bec8b211bc9529d1a928e13994ed8074cbe"
+    },
+    "books/caribbean-llm-foundations/appendices/labs.tex": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "602b24ddbc7ea48ee5c4104eeb0427b2b12097d938c744cd3d1cc315209fd1af"
+    },
+    "books/caribbean-llm-foundations/appendices/places-core.tex": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "bc9d0af856a4a51bf4538ccba1f7067698183b94c78d38b9eae599593658b628"
+    },
+    "books/caribbean-llm-foundations/appendices/places-islands.tex": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "4db35859d223b9f0cbb7e6172a4abbf01d16820e3fb64765db0c8a7033c5eea5"
+    },
+    "books/caribbean-llm-foundations/appendices/places-wider.tex": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "f3736dc7934986360c492e186a1b8dcd70f789827df2aa8ba0bb7b106fcc62d3"
+    },
+    "books/caribbean-llm-foundations/appendices/places.tex": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "5e332ca8ac4169c36b12c02344e984dc822f61ae83ba8a5394e43094e7271896"
+    },
+    "books/caribbean-llm-foundations/appendices/solutions.tex": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "2628af116e74fd884097baefaf5338cc22fa12e00f62ea3b34c57e56c826a0e6"
+    },
+    "books/caribbean-llm-foundations/chapters/01-data.tex": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "a24758a3606b1eb7d8b9e9f184a2dff54ed3a6bb86096c06820b6ab7354d6885"
+    },
+    "books/caribbean-llm-foundations/chapters/02-tokens.tex": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "bf1ce35e269bcf9be291f981f85627e92a150e7752a3446ace8a63cbe4e70ca8"
+    },
+    "books/caribbean-llm-foundations/chapters/03-generative.tex": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "01c6562ad1753f79f438171fcd5febc11a377bcc353ca1a1ef5939eae86bbada"
+    },
+    "books/caribbean-llm-foundations/chapters/04-retrieval.tex": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "2f3003d176c97de14a869336dd3451ca8f2e8c784c8410c53d4d2e791d0301d6"
+    },
+    "books/caribbean-llm-foundations/chapters/05-alignment.tex": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "307492b653ca81ff25c22dd3f35f3681fde849abd5d98be4f07f2ebc06b124a5"
+    },
+    "books/caribbean-llm-foundations/chapters/06-inference.tex": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "32cf1b3148bafb987a630e9f03b748b31fde6c65abb1b36a4661412dddc19c5a"
+    },
+    "books/caribbean-llm-foundations/chapters/07-reasoning.tex": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "d0aa010039f990dde72b8e1c3d3eda5cf10642be7f91b9b601a025b4cf3a914f"
+    },
+    "books/caribbean-llm-foundations/chapters/08-capstone.tex": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "b0a1125d8068b372ebf7e4b6881c0ede762450051b51f838c7bdb58c792ff993"
+    },
+    "books/caribbean-llm-foundations/checks/independent_examples.py": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "5269f18b40e7b2a9baa893b89c6c931818cce104b43c5396426e3736f7fe9cf6"
+    },
+    "books/caribbean-llm-foundations/checks/place_cases.py": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "6c8d7cd741a8fe54abcc3a3cd23c2eed494e8efcb27898acd3968276d740dd61"
+    },
+    "books/caribbean-llm-foundations/checks/render_places.py": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "9dfcdd65beeeaf7763d7cfcf9605dd71f36225d0893f1d9b1a185005aeeb3d63"
+    },
+    "books/caribbean-llm-foundations/checks/render_references.py": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "cf1c898061c00b9c2d3ed97a552973e567c66ff4cf6db35a11cb1232cbf11213"
+    },
+    "books/caribbean-llm-foundations/checks/verify_examples.py": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "440a17dfc3d0ff22f1774c1f64213b212812d8855efa8663d4b2d06e7e394691"
+    },
+    "books/caribbean-llm-foundations/data/ferry-notices.csv": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "682555d84bd3f53d59c53917096fe48e2bf7731e"
+    },
+    "books/caribbean-llm-foundations/data/language-samples.json": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "dabbb8beaab2eafbc4ab61f0384174b6ba6267d5"
+    },
+    "books/caribbean-llm-foundations/data/patty-sites.csv": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "e22a7cd4c7d051d426a0de775784852fe5ad3c97"
+    },
+    "books/caribbean-llm-foundations/data/place-case-values.tsv": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "ce2fa5d0023fb1fe7875afdb799d99cc7f37c0f5"
+    },
+    "books/caribbean-llm-foundations/data/place-lab-cases.json": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "c38cc56027e695279c5af067c1c9deab0889a71e"
+    },
+    "books/caribbean-llm-foundations/data/places.tsv": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "7604ffa1ea386b718025a27d25cb071469402912"
+    },
+    "books/caribbean-llm-foundations/data/regional-observations.csv": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "d6e254d1c71d21561eba8cd475ecc22c076263bb"
+    },
+    "books/caribbean-llm-foundations/data/shipment.csv": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "9c12758cb8e389d897b39ebc1d0986016ad7c2bf"
+    },
+    "books/caribbean-llm-foundations/en.tex": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "bb12afa74cfbb6620af02499f8bad5b66fea03bf4531ca0718100f1f8295a8cf"
+    },
+    "books/caribbean-llm-foundations/es.tex": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "fbc115bedee80a1a1f271d3a635ec5d8b1c1c0708369b35f7a912caa60a10d4b"
+    },
+    "books/caribbean-llm-foundations/front.tex": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "5d6a7bf2dc47d85e66598b87cc5da7c5dfe3840439c4b3da9ea54bf4b6801a7e"
+    },
+    "books/caribbean-llm-foundations/main.tex": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "101588856c7ab4104df17267fc271a650da8f2d0"
+    },
+    "books/caribbean-llm-foundations/references.tex": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "2e2554af150283351dcbdf90385565afb41f7499cad22f4c494b5f9d18e55542"
+    },
+    "books/caribbean-llm-foundations/references/claim-evidence.tsv": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "4b4abde0341ca59bbb715eb9a5a4342869668dc1"
+    },
+    "books/caribbean-llm-foundations/references/sources.bib": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "02cd5449aa7e7d729917117510e1b23c38d1e690"
+    },
+    "countries/README.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "629c555873d25f7fb44a7d9cb7c256e53bc7f35f1f4487c3ed7448004b766cc6"
+    },
+    "countries/antigua-and-barbuda/README.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "6ec83bd020e8380e56a560b6497cf9b29f6666ab940a31965eb934c88348b755"
+    },
+    "countries/aruba/README.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "53c69d62e63e4d3b6a1b73851b988ec47d5f808253d6b2d24aadbe2bdab01e33"
+    },
+    "countries/bahamas/README.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "c6e894a1d5474cb2c878a39acfef0af029bb7db384a9c1cf6d24786ba8edd248"
+    },
+    "countries/barbados/README.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "f691aa966132a2480c53ac90093f5f60fd2556b8aa61d9c89bc58a2cc27fc625"
+    },
+    "countries/belize/README.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "9a118a7071ee86d11e16211ca8359df46903ef90ba6abf88a941c7ac5857973d"
+    },
+    "countries/bermuda/README.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "bff03849e33c79ee906a1ed6b0c5db48ac91faf1a7a43ffb2f6d2e68057b838d"
+    },
+    "countries/british-virgin-islands/README.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "b8a52a12ed3421cfd4d311420209800bc3e41136c215b97b15ca8acb8f7dd9c5"
+    },
+    "countries/cayman-islands/README.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "0f7e421abf33b321ada542b1e980aba32a7f36941d6582c191b43d52faff6e43"
+    },
+    "countries/cuba/README.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "f8bc6d47c27e2183646e6ca12ee1a956a8a336f64dbe70d1be142df6614b6cf4"
+    },
+    "countries/curacao/README.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "6e30174209ec966b3b9ab95335f5a52678ddbf2446601df3c8684fa62d2db946"
+    },
+    "countries/dominica/README.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "89feb0faf361fb1c58e638036aafe715149613c9b14085a4bcb9be4c875a6220"
+    },
+    "countries/dominican-republic/README.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "774226707d2e827521bd30e6ec536c13292b63cb66fb1f4d8fd8bb32e32b6d83"
+    },
+    "countries/grenada/README.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "19815eedde50861cf9ea77bdbd9075ac9376376dc6a4a4d294f487248326d917"
+    },
+    "countries/guyana/README.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "fc76603f085d891d78c6c1016c1cbf023e9d019b4c39ede7af9cce1cc1659ccf"
+    },
+    "countries/haiti/README.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "630c40feb73c8ab3a2339e55d0d1b42e5e8a3b80ff3adad4d5d7af7a0e3453ac"
+    },
+    "countries/jamaica/README.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "86170a0d6c70e5e865846435a6fb1f5e54f56f7d23ce321c55fdbface0546550"
+    },
+    "countries/puerto-rico/README.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "ff0a5f81b6967177baffed163edc4c40a286491208e7af926892cb8a7d763e19"
+    },
+    "countries/st-kitts-and-nevis/README.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "6969d42b8ad2ecbd5dbb85630bfe53989b1fff6351b431b1f3328f7eefc92393"
+    },
+    "countries/st-lucia/README.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "45ddc61a330ee6d5b321584c92bf8ddad0a3a423cbc08188e8ca210300e5c97f"
+    },
+    "countries/st-vincent-and-the-grenadines/README.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "f2282e4eca686a0ecd043d08ced83cad7243d451a0b04de61af3d072b084681d"
+    },
+    "countries/suriname/README.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "034d49a3a9a12f94e728c816c198c32de89fe79ac0950c8b4280d5d043e23b74"
+    },
+    "countries/trinidad-and-tobago/README.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "8cabab8aaeaaff98761bf918b0fe43beaf680d6a230c72334617f0aa57f4147d"
+    },
+    "countries/turks-and-caicos/README.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "251121198d73007055bd33b6f8f8fd5edb8e982f7b8af0ee32adf3ba4f30f08f"
+    },
+    "countries/us-virgin-islands/README.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "4886c568f8fc61178f3284c869760c1a1a237b2f929bb58d147a632cf120e8be"
+    },
+    "courses/01-foundations/README.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "907878190f78f4ecac2c34abf621c3b1f67cf2c24161c0ec35bf175e964b77d3"
+    },
+    "courses/01-foundations/first_script.py": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "30e1254614f334df90dba9426305aeccbfb4558d"
+    },
+    "courses/01-foundations/lesson_01_what_is_ai.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "9394a0d303c2cb3946c6d48889af4f98ae4d5c98b898693a245b264a22cfdb45"
+    },
+    "courses/01-foundations/lesson_02_history.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "000c8d3287968557c6bd06b91cc6eec4dc1c7faa78d094d902f59c2acdbf4527"
+    },
+    "courses/01-foundations/lesson_03_types.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "2e8566b419a805f6c77ebd9fac897bf7e008c97bf9a9fa4da5de4d98c8f4d2b7"
+    },
+    "courses/01-foundations/lesson_04_how_models_learn.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "13c92f41679e7489ff0081aaff9df80ef2f244596c3fa20864873c9847bd0878"
+    },
+    "courses/01-foundations/lesson_05_data.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "fa5599b6c40e7db6b959eda40cd88265bdcc8120933b21454475435914c0fccb"
+    },
+    "courses/01-foundations/lesson_06_ethics.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "2253d10b6790f171dd4ac34eed2570bf723877fabfe4f293f8290722feb8dc7a"
+    },
+    "courses/01-foundations/scenarios.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "b51ab2ead8334d2501b283982079b46ca204efbd6b0daccfd47ac81fc300ad4b"
+    },
+    "courses/02-supervised-ml/README.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "532c9d9f3ad47ded77854b0c685d1516d77244cf072f142d5145b2488971878e"
+    },
+    "courses/02-supervised-ml/capstone_template.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "061c8d376b18ec5de7162f4aba7bc42b2d79e151d98fad4cacb8042f4f8efff9"
+    },
+    "courses/02-supervised-ml/hotel_cancellation.py": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "65859b6308cdb5366e853229432428527f5dc9a2"
+    },
+    "courses/02-supervised-ml/lesson_01_regression.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "eda65e31af40ca1e3cbe73ceee9842dcfdc6b336e7e3c5caa2a8bea047df13c1"
+    },
+    "courses/02-supervised-ml/lesson_02_classification.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "530b0b7bc45f2cec6ade2e42af20664fa85040b0a840b6b90356ac1443ff74e9"
+    },
+    "courses/02-supervised-ml/lesson_03_features.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "fe615cbed764a3ed722cab1e1c9bcbdf19b62c6ddb0e1f03bedb8b67e498a0c5"
+    },
+    "courses/02-supervised-ml/lesson_04_evaluation.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "2b2a15dd4952d29b6f79d34e8e077b04895957873e7779831e362c0d947bedd9"
+    },
+    "courses/02-supervised-ml/lesson_05_trees.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "8c60417ec241e9edcb2b53db1c635448b97c7dcf90683bc4d90b63f9e5827027"
+    },
+    "courses/02-supervised-ml/lesson_06_pitfalls.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "6ef4f5ec3a28a6133876ce178288de37e2058aff62400b39b611c0caffaa7b48"
+    },
+    "courses/02-supervised-ml/mango_classifier.py": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "169433bd6a0b58278774c8671186ff016f3b1bec"
+    },
+    "courses/02-supervised-ml/rainfall_saint_lucia.py": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "85129925ccc95cc0576eeefe15930b21e8e58ea8"
+    },
+    "courses/02-supervised-ml/real_estate_pricing.py": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "ebe7cc75ee6be668c2c0fa2240bf53aa40f65765"
+    },
+    "courses/02-supervised-ml/remittance_fraud.py": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "dfb57bfd56c3c6d9ec8fa55f0c4c882dc7e83f16"
+    },
+    "courses/02-supervised-ml/scenarios.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "b70cec1bf643752552995ee7a7fba5b66c91cc00ef82e1cf51d7971b913e16aa"
+    },
+    "courses/02-supervised-ml/tourist_arrivals.py": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "6a42b8f10cd7f9c7c5ec102e3b1220a2c16a7cdc"
+    },
+    "courses/03-unsupervised-ml/README.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "22bdac6bd9d801fe44be45c209315c52675d33ca82f8a057302178c6b2311306"
+    },
+    "courses/03-unsupervised-ml/customer_segmentation.py": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "058c49eb81dbeef109e51597dc7f0ede64ff1e5f"
+    },
+    "courses/03-unsupervised-ml/dialect_clustering.py": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "6e41b8a768fd7cd3cb4583964f70138ccef28bcd"
+    },
+    "courses/03-unsupervised-ml/fisheries_anomaly.py": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "9fcf43fd4ddec30a7139a6d468fd4cc1a03f98c8"
+    },
+    "courses/03-unsupervised-ml/lesson_01_clustering.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "b2f044caff6c1fca7c1ca9bf9b8231fc9cd9c1cb9c9c5c9ce8332fb3d52e7285"
+    },
+    "courses/03-unsupervised-ml/lesson_02_dim_reduction.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "007143019788d7ff9597c63726aa0b5dfb8c37da5420ad01e0230bfc45ec2451"
+    },
+    "courses/03-unsupervised-ml/lesson_03_anomaly.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "110b85780105472d772eb1c1b86c23a950ce07f60c173a864ad03248740d9e30"
+    },
+    "courses/03-unsupervised-ml/lesson_04_topics.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "15f84669fa8a2d9a1f60d0228c2aa693969d2382714d628faa596366c2b80f5f"
+    },
+    "courses/03-unsupervised-ml/scenarios.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "8f3aa832439b89d8e48d242c48c1dbacd727ba83857ce9a5ed776f82173d768b"
+    },
+    "courses/03-unsupervised-ml/tourist_review_topics.py": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "c0af1ca520f84da54e6d92630c7e7a5c39624b7a"
+    },
+    "courses/04-deep-learning/README.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "965c025086ecec98c8922106101db9253717eae1bf08ea6eac02b0db9d235fbf"
+    },
+    "courses/04-deep-learning/bird_call_audio.py": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "48619d81308482e6409aa9f54e2bf1aed7c614d2"
+    },
+    "courses/04-deep-learning/hurricane_track_lstm.py": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "21b2bfc7e8115a19a4b4708aba26c13b019b8880"
+    },
+    "courses/04-deep-learning/lesson_01_basics.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "c14814780171e93e0b76c9c5fa8a37c16518f19def601eac3b95abdfe68d6ae7"
+    },
+    "courses/04-deep-learning/lesson_02_cnn.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "931cf8bc86b60f5ed5cb7608caa56cfaff225a12bb0afed61efdd0133af9a552"
+    },
+    "courses/04-deep-learning/lesson_03_sequences.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "244785738a2a5abacafd5feb77b60407ca96903b3db656647c7638a9633f4ba0"
+    },
+    "courses/04-deep-learning/lesson_04_transformers.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "0d5188e86361c8183cc9001122b0aab63a7317b63619bc76cff2aaff6c33952a"
+    },
+    "courses/04-deep-learning/lesson_05_transfer.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "9679ae8eb2033523dbf6e4d12aaed93ada93701baf85bbe8461fb9eb404c9030"
+    },
+    "courses/04-deep-learning/reef_health_cnn.py": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "d3d69cbddc4a7cce10778ff22f2366cf5f6278f1"
+    },
+    "courses/04-deep-learning/scenarios.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "e35fc88c29b3fce84ab396cbe1b19e06eb2a4d7b610cec08ea80a546d2e189c0"
+    },
+    "courses/04-deep-learning/solar_forecast.py": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "83466b3256794bc719cec60db0ac4fe9638f8319"
+    },
+    "courses/05-llms/README.md": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "d71bb441c7120a07f8ad0ee0e9b4d158d40e9900"
+    },
+    "courses/05-llms/chat_basics.py": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "1f6b1633c9ab8a279e93f32b38c241fa11b3e4b8"
+    },
+    "courses/05-llms/csec_tutor_agent.py": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "e060e27dd6d76baa87f7d0f0a40552c138beaca2"
+    },
+    "courses/05-llms/diaspora_remittance_bot.py": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "e7b98e11476326a4c335d2bf78ffe50ae797b526"
+    },
+    "courses/05-llms/lesson_01_anatomy.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "13a0da9061120871107519cf932838f6cbab2d9325e6ad07b58c3663f91fcbe1"
+    },
+    "courses/05-llms/lesson_02_prompting.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "192d5c6f040d2f15d79378851fb68a1814e441d99189c79f228244f507724740"
+    },
+    "courses/05-llms/lesson_03_rag.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "bc0ffbca24693679fe2feeedaae246d42b5961b59d884759a8f20d212352f130"
+    },
+    "courses/05-llms/lesson_04_agents.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "9962b7dad4893f02d9066768f5557c5bf9f3cefdce21a5dd99f928f6d525f29c"
+    },
+    "courses/05-llms/lesson_05_fine_tuning.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "be035815347e211e57965d121b5ef0382cfbf53ee80d79a6a6e2142e14ede328"
+    },
+    "courses/05-llms/lesson_06_evaluation.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "a4f68dc05141f5572a85f02225c41ed10e991f2de92531ee09d8c4796d6e636e"
+    },
+    "courses/05-llms/lesson_07_dialect.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "d806ec4537c0b96adc0068b3c1ebc1b6b5d95f02b55515454a6150ce9432a8fb"
+    },
+    "courses/05-llms/patois_translator.py": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "324d9f48d0bcdc8f915c3e3d9ab9eeb7cb57fc9a"
+    },
+    "courses/05-llms/rag_caribbean_facts.py": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "b5cdc2b2da95487a0b721743a4278d1e3ba222fb"
+    },
+    "courses/05-llms/scenarios.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "ead334c6273cadd12f46214fc7b17e08f2ed396561d77e2321e42450b9b4b3a7"
+    },
+    "courses/06-genai/README.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "2c83b891ea1f731a943d59fb2b1703975632e0af05715af5f6368b1d0da21ae7"
+    },
+    "courses/06-genai/granny_stories_pipeline.py": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "f3d6260aade49c1269ae5a2a9994a813ad54209e"
+    },
+    "courses/06-genai/image_prompts_playbook.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "0c5d9cbf27276c55b061c17054ff0f4d2fb5c5aac7eb2aa2a404bfcc7190c474"
+    },
+    "courses/06-genai/lesson_01_stack.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "076dbe51726d157876703a715ae706320005ee356838617b320daf401d6e2617"
+    },
+    "courses/06-genai/lesson_02_product.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "6d468d896c614ffbef68749ffe9a30dcb652b995ea7e8d1cba9275fe34bba943"
+    },
+    "courses/06-genai/lesson_03_images.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "fa8994918169742e6b486679513215d821f42fb4adc30ac28f10dcdad4fa1345"
+    },
+    "courses/06-genai/lesson_04_audio.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "9890c6514f228a9eb37c726cdacf414b8beecf346131a9f49ee765c3a5d3f6ee"
+    },
+    "courses/06-genai/lesson_05_code.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "e2edaed65e5d12bc4994aac3da311d5ccfd29dbf6e1b6bfe8eca51c6351f7c1b"
+    },
+    "courses/06-genai/lesson_06_ops.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "c2c8461c3ed33980f52f87f44026a2792704dbc3f0599f16dc6052b548ec80e7"
+    },
+    "courses/06-genai/scenarios.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "c12d4f644269c2b23b8775448a22c9544bd6515a32515cecccde4280ac43ee51"
+    },
+    "courses/06-genai/streamlit_app_skeleton.py": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "d2b17477522f18579466db475eb13ddd7286e784"
+    },
+    "courses/06-genai/voice_to_text.py": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "e5a6541ff5fb87beddd1fac878b28a9546dec318"
+    },
+    "courses/README.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "38f8e3f04d9bebd6968aca876d4dd95d766c5c8c35493ba47ee52c4ef86768aa"
+    },
+    "datasets/CATALOG.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "6010121157cd1c89f8a779d72dec43395de8bb666e1245948f1384e308692812"
+    },
+    "datasets/README.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "771f0d7c230264a09cbab404c3617be4bb623c81fe4e7efbcf45c9633a49fb95"
+    },
+    "datasets/atlantic_storms.csv": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "52ec02cef560852b92e8719f3e4f9ff17a89c1c7"
+    },
+    "datasets/barbados_arrivals.csv": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "d1963679deffcc26ba4510167585a590c812165f"
+    },
+    "datasets/caribbean_country_facts.json": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "df001d656ca66a07a673782a38bafc6aa35b238d"
+    },
+    "datasets/caribbean_dialect_phrases.csv": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "7041e768ec7764d3bb342a26025168c125d8a73b"
+    },
+    "datasets/caribbean_mangoes.csv": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "8e4101d2a09004e8a11bc54df82d62d369d37191"
+    },
+    "datasets/carnival_attendance.csv": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "dde79e9e4ac9cb047fa67ec68ae82a71a7533de4"
+    },
+    "datasets/cricket_matches_wi.csv": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "2654087ad538af435dbc6bf3ed3966d25260893c"
+    },
+    "datasets/fishing_landings.csv": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "60f8d7bc03853d75380551aa9f123b66e07c9eea"
+    },
+    "datasets/health_clinic_visits.csv": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "871c83de6dbddeca6c8f5448ec0d99795a75c603"
+    },
+    "datasets/hotel_bookings_caribbean.csv": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "59ed3ffb4aa99dc18746bc57b31141aabf4b2fcd"
+    },
+    "datasets/load.py": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "55911cad9c42d1c608ae177f9124897297f3bb01"
+    },
+    "datasets/market_prices_weekly.csv": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "fd1de37d9918a63f31f52ade65764f0e11a5fb2c"
+    },
+    "datasets/real_estate_listings.csv": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "bb28c1ea931d962e4bb03d00ed3e379ff6ba0cc1"
+    },
+    "datasets/remittance_transactions.csv": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "98e69e41c12e0f26184d3a3fb79476aecf24ceaf"
+    },
+    "datasets/remitter_diaspora_panel.csv": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "cbc582b927ff60a6401b9b4b86576fb2f7339d84"
+    },
+    "datasets/saint_lucia_rainfall.csv": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "b3724cc517ab93f1599bd2d0fd83b24fc91e48bd"
+    },
+    "datasets/school_attendance.csv": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "106a7e17429bfb9ff28d5c55876397cf013074a5"
+    },
+    "datasets/sea_level_monthly.csv": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "04b76fe4336553599442d2a7330e53df0ff74256"
+    },
+    "datasets/solar_irradiance.csv": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "c002ca76d7cf3215158a951f554dfcf311673427"
+    },
+    "datasets/sst_anomaly.csv": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "f5b5ae514e70e7aa19d34eb4de24ac3073d72a25"
+    },
+    "datasets/supermarket_customers.csv": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "7b6c9a25409e55137225f448dfb92f895fa99a80"
+    },
+    "datasets/tourism_reviews.csv": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "64fa6521c35c74afa049fea5f26b8eb77957990e"
+    },
+    "datasets/yam_yield.csv": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "1da68d79c473b770f4f41ea95dff3b35387eb969"
+    },
+    "prompt-templates/README.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "fcd52f852d0693e8b0da67ed6bc976e58b315db1c588336e944f0846f568f13a"
+    },
+    "prompt-templates/cape_essay_planner.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "8390a9e610b2052e8d2e089e8011155cbe7202b4f79bbd67f3f2367bd062defc"
+    },
+    "prompt-templates/caribbean_voice_writer.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "49265f8948f7579aeb7da3ae827add5765675d4f5b61c17537be6987151b863c"
+    },
+    "prompt-templates/carnival_planner.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "d66192c18c094e99261b54368e57a59416aa26d62c125d497fef6e9bc3f92b9c"
+    },
+    "prompt-templates/csec_explainer.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "ae5fd57a236158abb4b3ebfffa33a4322a641e0edb82f9cedd5cde0e816267a5"
+    },
+    "prompt-templates/customer_reply.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "b0a179f77ed8b6a4c653df87da37cb5ab6dbf85e62a550dbfdfbdeae56e695e1"
+    },
+    "prompt-templates/email_replier.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "70b80e68be787a1968b278e19e3f110a1e83cb22566c25a44466ca5cdf7e75f6"
+    },
+    "prompt-templates/hurricane_brief.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "4b75513117f2cb3e7bc82129bbf3ff076bec0deaf6975b61c60f101a4d9f18bf"
+    },
+    "prompt-templates/job_application_helper.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "689049ccf72977e64ae9632bf6144adea9a9619456c4c6ac65823004c27181d4"
+    },
+    "prompt-templates/letter_drafter.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "89c166a3d25c0f4ac0eec9a4aa1dee5129750d1ac15bab48fa9d4e953e11ecf0"
+    },
+    "prompt-templates/meeting_summary.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "1deb40919997de396028950586189eb64a3a0f290ff29e44d56886e44b7573b1"
+    },
+    "prompt-templates/pricing_advisor.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "ce726bcad73d7f042aafd4479f7f4f4cdec4f6ce5a1d90ffa7a03c22640653b2"
+    },
+    "prompt-templates/proposal_writer.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "7907a4b52b3f868469d1ca0a5e32ffd87a302fa9639cac13445aa65ba30896c4"
+    },
+    "prompt-templates/recipe_localiser.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "7ec3c81d8795631ab760b9cfc68f11a9db6654aed48327de399e314aeb51988f"
+    },
+    "prompt-templates/scam_detector.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "446541c7caeb714fa73ca5beda67dc7dd4e091f83cbd6cfc49826db126884038"
+    },
+    "prompt-templates/translation_helper.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "533ba4d5cdeeb6980e98a663a707abdfa2be171e2f3c587a3db36e66896b5968"
+    },
+    "requirements.txt": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "21110779c74b4b7344e24835dfc2100c75cbe5ca"
+    },
+    "scripts/README.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "c766f669b9da21654024d371ba7477455232daadcfc9bac2e68a121cd8e5ae67"
+    },
+    "scripts/check_repo_health.py": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "633c903ec2fd861236c8e19747d3324f89f06f4b"
+    },
+    "scripts/generate_country_profiles.py": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "b5187d74340647d8913c00afdf48fc15847159ad"
+    },
+    "scripts/generate_datasets.py": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "a14631d447b4531ff2f6d7d54067aa8a825a0f44"
+    },
+    "scripts/generate_extra_datasets.py": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "c416bda48ffee7a14a65fc2ef7be4fae3fa703d5"
+    },
+    "skills/README.md": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "48cc87cce79c9653747746bac8aed1929524d097"
+    },
+    "skills/caribbean-localise-recipe/SKILL.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "52b3c90022c82c3ca0fc3209cf89bfe02c4765d28556400d4a81e14ee3afde95"
+    },
+    "skills/check-ai-alignment/SKILL.md": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "5cc76961ee1fd9773776ce4b235f0317287a9001"
+    },
+    "skills/check-ai-alignment/references/example.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "39b2a1369eb0d35328ae81f9d6b7feca984b26d119ccfb1e11a2565250334c24"
+    },
+    "skills/country-fact-fetch/SKILL.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "ed26815d001c5a377bc30c97921a26172e5e0e7a95e1916ba236193c6ce45261"
+    },
+    "skills/csec-tutor/SKILL.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "c6403094b09bae91240d3c03fd54a4192d29ce582f6819941fea0b58476cc10a"
+    },
+    "skills/dialect-translate/SKILL.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "1f5a610112f20e28f778a097944a4de28bb9f0f797bc86e649f9301aaf0fd3bd"
+    },
+    "skills/hurricane-brief/SKILL.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "76a9efe8870e1473cbf27d71f0cdced991ce6c092a9c1c587192d869296fd464"
+    },
+    "skills/kill-my-startup/SKILL.md": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "bfc04f313f191d1430a679cb375b0536b2d4049a"
+    },
+    "skills/kill-my-startup/references/example.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "07224af2c9cf4cdc67f4a44854b21a14224319de1050528ed245f5c6d0b516f1"
+    },
+    "skills/lead-caribbean-latin-american-ventures/SKILL.md": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "6142ef13a02e0d25f3fff40187920406a72e647a"
+    },
+    "skills/lead-caribbean-latin-american-ventures/references/example.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "61ef5beb2986c128ac4a16d79d94f2a1d675d8db2588792c98e43278abacac26"
+    },
+    "skills/manage-ai-risk/SKILL.md": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "83d9f99e02d83e8845dd30670e94e7f6c9ed8a02"
+    },
+    "skills/manage-ai-risk/references/example.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "f478969307f7e5489392ed0ca7bb23f45202ddc2fc10abbc96141c381379ed88"
+    },
+    "skills/practise-ai-fluency/SKILL.md": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "c8e4d1b60aaaee3a625a23ed777e8e09bbf97a7d"
+    },
+    "skills/practise-ai-fluency/references/example.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "92617be9ff42d6bdef1c4483ffa6cc2a0e13b3c85f6b700a198cc4044775363e"
+    },
+    "skills/survive-ai-disruption/SKILL.md": {
+      "book_author": "Adrian Dunkley",
+      "git_blob": "68672eaa4449ee57422c590aeb38c86a976f4500"
+    },
+    "skills/survive-ai-disruption/references/example.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "dd5d04d2f5178bba5a07b89ee5357d1f9575581708ea1349e50671df5bf4ab79"
+    },
+    "skills/tourism-review-analyse/SKILL.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "5d2733924a9ac13c90b81dac128bb8bec528e6d7a94e0ea0a0c345256792606c"
+    },
+    "tutorials/01_setup.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "e5137db4a50a501f7ca0bf2c08c4020fd589bc0fd0f48565a20bec0552ed82f7"
+    },
+    "tutorials/02_first_model_end_to_end.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "c6e3510ac6200052c8af4be0fa85ae95f88801f9f54c37110037e81c99c10525"
+    },
+    "tutorials/03_llm_from_python.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "e22bf393c1ffe377fe915f8c259b30f54728c6e565969f296e94fb041e75bd6e"
+    },
+    "tutorials/04_build_rag.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "714999e77400361e319deda7525c28cf1646cd26904a2f58f23f2da853666767"
+    },
+    "tutorials/05_streamlit_to_web.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "0c3515a35000fc16ec8f8430b4cce79d564ac77471b4c4b82e8565d763b7bac8"
+    },
+    "tutorials/06_lora_fine_tune.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "898fbaf45a56c2d52fe107df8f1297be85e5ae69e512cfe81d86a10005de5d0d"
+    },
+    "tutorials/README.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "4c8e9b155281a6a205ae8b85532b69576f4ac264bd2fe042a6e64a4ec112af55"
+    },
+    "ATTRIBUTION.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "e431a5024cfb11b3a7b84130e5094d0cbe48bc5fc33d0f7be901c618407240de"
+    },
+    "CITATION.cff": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "69da8470a049c498246c2053fe3657d48a9b2850e2be7dee1b16b6053d70ed70"
+    },
+    "field-course/README.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "ff1cbd469a6c26bb36c6f3f637328c1a0ad277186b54b0f5f7841346c8461810"
+    },
+    "field-course/decision.svg": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "8cb678cb02708b6f17e008c48edad5e59b71bd354df7ce1599334beecff161ba"
+    },
+    "field-course/market-sheet.md": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "837fecb09175ab9cf6ae276f2f48446f00ac31404dd5a973e8a3b53e26e11e7d"
+    },
+    "field-course/practice.ipynb": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "9fc07ac5bb9a4e11e50be26e18d7d9194ed4d97bb8860b520b23dffba6d75bc5"
+    },
+    "field-course/practice.py": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "05dd329f8b854779cafed6038dee563bd4bb8fa45d416a802ccc9137eba3e90f"
+    },
+    "verify_book.py": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "1be2e5e30f8d2b9455f133be423641c3105a23a433d6228cc86b16570cfabdb5"
+    }
+  }
+}

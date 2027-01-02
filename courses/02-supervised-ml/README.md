@@ -1,5 +1,7 @@
 # Course 02, Supervised Machine Learning
 
+*By Adrian Dunkley*
+
 Predict things from labelled examples. By the end you can build, evaluate, and explain a real model.
 
 ## Lessons

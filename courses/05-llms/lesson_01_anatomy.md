@@ -1,5 +1,7 @@
 # Lesson 1, Anatomy of an LLM
 
+*By Adrian Dunkley*
+
 A modern LLM has four working parts.
 
 ## 1. Tokenizer

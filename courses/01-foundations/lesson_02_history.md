@@ -1,5 +1,7 @@
 # Lesson 2, History and the Caribbean angle
 
+*By Adrian Dunkley*
+
 A short timeline, then how it touches us.
 
 - 1950, Alan Turing asks if a machine can think. He proposes the imitation game.

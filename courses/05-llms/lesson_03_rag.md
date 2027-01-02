@@ -1,5 +1,7 @@
 # Lesson 3, Retrieval Augmented Generation
 
+*By Adrian Dunkley*
+
 LLMs do not know your local data. They were trained on the public web at a point in time. RAG fixes that.
 
 ## The pattern

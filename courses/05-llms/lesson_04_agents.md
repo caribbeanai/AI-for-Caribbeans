@@ -1,5 +1,7 @@
 # Lesson 4, Tools, agents, and orchestration
 
+*By Adrian Dunkley*
+
 A tool is a function the model can call. An agent is an LLM that uses tools in a loop.
 
 ## Tool calling

@@ -1,5 +1,7 @@
 # Python in one weekend
 
+*By Adrian Dunkley*
+
 Saturday morning, install Python from python.org or use Google Colab. By Sunday night you will know enough to read every script in this repo.
 
 ## Saturday

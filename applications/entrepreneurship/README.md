@@ -1,5 +1,7 @@
 # Entrepreneurship
 
+*By Adrian Dunkley*
+
 For the small business owner, the solo founder, the side hustler. AI is leverage. One person can now do the work of a team.
 
 ## Projects

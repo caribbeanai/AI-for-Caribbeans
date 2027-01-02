@@ -28,3 +28,5 @@ A focused tutoring skill for CSEC subjects.
 ## Output format
 
 Markdown with headers for each layer.
+
+<!-- Author: Adrian Dunkley -->

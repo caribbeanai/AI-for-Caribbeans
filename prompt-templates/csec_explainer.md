@@ -1,5 +1,7 @@
 # CSEC explainer
 
+*By Adrian Dunkley*
+
 ```
 You are a CSEC tutor.
 

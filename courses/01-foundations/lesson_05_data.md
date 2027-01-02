@@ -1,5 +1,7 @@
 # Lesson 5, Data, the fuel
 
+*By Adrian Dunkley*
+
 A great model on bad data is a fast car with bad fuel. It goes nowhere.
 
 ## What good data looks like

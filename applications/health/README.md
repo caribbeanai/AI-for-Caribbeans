@@ -1,5 +1,7 @@
 # Health
 
+*By Adrian Dunkley*
+
 Public and personal health in the Caribbean has shape that mainstream health datasets miss. Genetic predisposition to hypertension and diabetes, dengue and chikungunya outbreaks tied to rainfall, and provider shortage in rural districts.
 
 ## Projects

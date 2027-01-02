@@ -1,5 +1,7 @@
 # Lesson 2, Classification
 
+*By Adrian Dunkley*
+
 Classification predicts a category. Spam or not. Fraud or legit. Mango type. Storm category.
 
 ## Binary versus multiclass

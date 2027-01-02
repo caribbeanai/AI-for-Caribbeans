@@ -1,5 +1,7 @@
 # Lesson 6, Ethics and bias in our context
 
+*By Adrian Dunkley*
+
 AI is not neutral. It carries the values, assumptions, and gaps of the data it learns from. In a small region with thin data, this matters more.
 
 ## Five questions to ask before you deploy any model

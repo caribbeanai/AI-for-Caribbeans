@@ -1,5 +1,7 @@
 # Email replier
 
+*By Adrian Dunkley*
+
 ```
 Draft a reply to this email.
 

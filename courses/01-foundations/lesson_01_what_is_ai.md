@@ -1,5 +1,7 @@
 # Lesson 1, What is AI
 
+*By Adrian Dunkley*
+
 Artificial Intelligence is software that performs tasks we usually associate with human thinking. Reading, writing, seeing, listening, planning, deciding.
 
 We have had AI ideas since the 1950s, but the last decade is when AI got loud. Two things changed: cheap computing power, and giant piles of digital data.

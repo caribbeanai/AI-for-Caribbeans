@@ -1,5 +1,7 @@
 # Lesson 4, Transformers, intuition
 
+*By Adrian Dunkley*
+
 The Transformer is the model behind modern LLMs. The key idea is attention.
 
 ## Attention in one sentence

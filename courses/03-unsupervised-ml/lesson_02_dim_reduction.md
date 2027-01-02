@@ -1,5 +1,7 @@
 # Lesson 2, Dimensionality reduction
 
+*By Adrian Dunkley*
+
 Many features, but few really matter. Reducing dimensions makes data easier to visualise and often helps downstream models.
 
 ## PCA

@@ -1,6 +1,8 @@
 # Cayman Islands
 
-Country profile for AI for Caribbeans.
+*By Adrian Dunkley*
+
+[Try the local AI Playbook exercise and check the country sources](https://github.com/caribbeanai/The-AI-Playbook/tree/main/countries/cayman-islands).
 
 ## Quick facts
 
@@ -23,7 +25,7 @@ A small sample of common phrases:
 - Bro -> brother
 - Ya mon -> agreement
 
-## Five facts you should know
+## Local background
 
 - Home of Seven Mile Beach, often ranked among the best in the world.
 - Largest registered insurance and hedge fund jurisdiction in the Caribbean.
@@ -41,5 +43,4 @@ Public OFAC sanctions lists, internal AML logs.
 ## Try this
 
 Open one of the [applications](../../applications) and adapt it to Cayman Islands.
-A good starter: pick a tourism, climate, or finance project, swap the place names
-and exchange rates, and run it on local data you can collect in a week.
+Choose a tourism, climate or finance question. Check the source date, coverage, currency and units. Compare one local observation with the practice data and explain what you would need before using the result.

@@ -1,5 +1,7 @@
 # Lesson 3, Anomaly detection
 
+*By Adrian Dunkley*
+
 Find the unusual. Fraud, equipment failure, illegal fishing, suspicious login.
 
 ## Approaches

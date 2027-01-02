@@ -1,5 +1,7 @@
 # Personal Finance
 
+*By Adrian Dunkley*
+
 Money decisions for Caribbean realities. Multi currency thinking, remittance flows, savings on island incomes, and how to use AI to manage it all.
 
 ## Projects

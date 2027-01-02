@@ -1,5 +1,7 @@
 # Proposal writer
 
+*By Adrian Dunkley*
+
 ```
 Draft a short consulting proposal.
 

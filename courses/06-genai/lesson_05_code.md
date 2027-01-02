@@ -1,5 +1,7 @@
 # Lesson 5, Code generation as a daily tool
 
+*By Adrian Dunkley*
+
 If you write code, AI coding tools change the shape of your day.
 
 ## Three modes

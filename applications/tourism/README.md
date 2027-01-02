@@ -1,5 +1,7 @@
 # Tourism
 
+*By Adrian Dunkley*
+
 Tourism is the largest export earner for many Caribbean nations. AI sharpens demand forecasts, automates guest communication, prices rooms intelligently, and reads sentiment fast.
 
 ## Projects

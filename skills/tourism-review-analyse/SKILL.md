@@ -21,3 +21,5 @@ Score and tag a batch of tourism reviews. Useful for hotels, tour operators, res
 ## Output format
 
 A summary section followed by a per review table.
+
+<!-- Author: Adrian Dunkley -->

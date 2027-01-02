@@ -1,5 +1,7 @@
 # Agriculture
 
+*By Adrian Dunkley*
+
 Caribbean agriculture is full of opportunity for AI. We are small enough that one good model can move a whole industry.
 
 ## Projects

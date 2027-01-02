@@ -1,5 +1,7 @@
 # Pricing advisor
 
+*By Adrian Dunkley*
+
 ```
 You are a pricing strategist for a small Caribbean business.
 

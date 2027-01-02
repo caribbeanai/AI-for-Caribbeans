@@ -1,5 +1,7 @@
 # Lesson 5, Fine tuning and LoRA
 
+*By Adrian Dunkley*
+
 Most teams do not need to fine tune. Prompting plus RAG covers 80 percent of use cases. When you do need it, use LoRA.
 
 ## When to fine tune

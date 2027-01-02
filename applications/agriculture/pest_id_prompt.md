@@ -1,5 +1,7 @@
 # Plant pest and disease ID prompt
 
+*By Adrian Dunkley*
+
 Use with a multimodal LLM that accepts photos.
 
 ```

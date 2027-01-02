@@ -1,5 +1,7 @@
 # Lesson 3, Feature engineering for Caribbean data
 
+*By Adrian Dunkley*
+
 The model is only as good as the features you feed it. Here are patterns we see again and again in regional data.
 
 ## Time features

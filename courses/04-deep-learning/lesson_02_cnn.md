@@ -1,5 +1,7 @@
 # Lesson 2, Convolutional networks for images
 
+*By Adrian Dunkley*
+
 Convolutional Neural Networks scan an image with small filters that learn to detect edges, textures, and shapes. Deeper layers combine these into parts, objects, and scenes.
 
 ## Building blocks

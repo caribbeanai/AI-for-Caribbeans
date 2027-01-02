@@ -1,5 +1,7 @@
 # Lesson 1, The GenAI stack today
 
+*By Adrian Dunkley*
+
 A practical map of what a small team uses to ship.
 
 ## Models

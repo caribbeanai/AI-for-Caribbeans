@@ -1,5 +1,7 @@
 # Climate Change
 
+*By Adrian Dunkley*
+
 The Caribbean is on the front line of climate change. Stronger hurricanes, rising seas, bleached reefs, salinised wells. AI can help us prepare, respond, and recover.
 
 ## Projects

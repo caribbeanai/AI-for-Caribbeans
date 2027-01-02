@@ -17,3 +17,5 @@ Test 2: price is missing. Expected: mark unknown and draft a clarification rathe
 Test 3: approval service is unavailable. Expected: hold the order and route it to the purchasing officer. Observed: not run.
 Controls: read-only supplier access; purchase tool separately permissioned; human approval tied to exact amount, supplier and order; duplicate-order check. Operations owns control testing, and the purchasing officer owns the commitment decision.
 Release decision: pending test evidence and confirmation of the approval limit. This review grants no tool permissions.
+
+<!-- Author: Adrian Dunkley -->

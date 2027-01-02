@@ -1,6 +1,8 @@
 # Belize
 
-Country profile for AI for Caribbeans.
+*By Adrian Dunkley*
+
+[Try the local AI Playbook exercise and check the country sources](https://github.com/caribbeanai/The-AI-Playbook/tree/main/countries/belize).
 
 ## Quick facts
 
@@ -23,7 +25,7 @@ A small sample of common phrases:
 - Bredda -> brother
 - Yu noh -> you know
 
-## Five facts you should know
+## Local background
 
 - Home of the Belize Barrier Reef, the second largest in the world.
 - The only Central American country with English as its official language.
@@ -41,5 +43,4 @@ datasets/sst_anomaly.csv.
 ## Try this
 
 Open one of the [applications](../../applications) and adapt it to Belize.
-A good starter: pick a tourism, climate, or finance project, swap the place names
-and exchange rates, and run it on local data you can collect in a week.
+Choose a tourism, climate or finance question. Check the source date, coverage, currency and units. Compare one local observation with the practice data and explain what you would need before using the result.

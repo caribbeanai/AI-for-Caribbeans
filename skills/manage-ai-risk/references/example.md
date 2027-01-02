@@ -15,3 +15,5 @@ Failure flow: invoice source → extraction → amount draft → review → post
 Control test: finance operations prepares a held-out sample with known correct values, including unusual formats and missing information. Measure harmful errors caught and missed, review time, false alarms and duplicate-posting prevention. Set sample size and acceptance criteria with the risk owner before running it.
 Tail scenario: a shared parsing fault affects many invoices, or a large invoice is wrong while the reviewer is unavailable. Estimate those consequences separately; the average USD 100 must not hide them.
 Decision: risk owner to review test results and control cost before accepting exposure. No mitigation date or risk acceptance is confirmed.
+
+<!-- Author: Adrian Dunkley -->

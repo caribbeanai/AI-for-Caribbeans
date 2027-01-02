@@ -1,5 +1,7 @@
 # Translation helper
 
+*By Adrian Dunkley*
+
 ```
 Translate the following text between [SOURCE LANGUAGE] and [TARGET LANGUAGE].
 

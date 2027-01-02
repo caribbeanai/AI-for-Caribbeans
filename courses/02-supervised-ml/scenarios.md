@@ -1,5 +1,7 @@
 # Supervised ML: Scenarios
 
+*By Adrian Dunkley*
+
 Six end to end scenarios. Each maps to a dataset in `datasets/` and a starter script.
 
 ## Scenario 1: A hotel in Negril wants to cut cancellations

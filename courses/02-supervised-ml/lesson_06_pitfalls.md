@@ -1,5 +1,7 @@
 # Lesson 6, Pitfalls and leakage
 
+*By Adrian Dunkley*
+
 The number one reason a model that "worked in training" fails in production: data leakage.
 
 ## Common leaks

@@ -1,5 +1,7 @@
 # Scripts
 
+*By Adrian Dunkley*
+
 Utility scripts used to build and maintain the repository.
 
 | Script | Purpose |

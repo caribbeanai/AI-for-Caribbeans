@@ -1,5 +1,7 @@
 # AI for Young Adults (ages 19 to 30)
 
+*By Adrian Dunkley*
+
 You are at the stage where AI can change the trajectory of your career and your money. This track is direct, no fluff.
 
 ## Three tracks, pick one

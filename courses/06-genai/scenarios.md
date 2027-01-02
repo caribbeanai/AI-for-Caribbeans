@@ -1,5 +1,7 @@
 # GenAI: Scenarios
 
+*By Adrian Dunkley*
+
 Six product shaped scenarios. For each, the goal is a small thing real people will use, not a science project.
 
 ## Scenario 1: "Granny's Stories", an elder story preserver

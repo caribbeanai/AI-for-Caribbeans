@@ -1,5 +1,7 @@
 # Course 03, Unsupervised Machine Learning
 
+*By Adrian Dunkley*
+
 Find structure in unlabelled data. Group customers, surface themes in reviews, compress features, spot anomalies.
 
 ## Lessons

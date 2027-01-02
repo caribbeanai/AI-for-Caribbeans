@@ -1,5 +1,7 @@
 # AI for Teens (ages 13 to 18)
 
+*By Adrian Dunkley*
+
 You already use AI every day, in TikTok recommendations, Snapchat filters, and search. Now you learn how it works and how to build with it. This track gets you from zero to a working portfolio project.
 
 ## What you will build

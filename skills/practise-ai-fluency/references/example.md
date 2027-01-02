@@ -15,3 +15,5 @@ Expected checklist: completed form; repair estimate; submit both within 30 calen
 Neglected D: a draft says late claims are automatically rejected. Discernment check: locate the supporting sentence. None exists. Correction: remove that claim and refer the question to the reviewer.
 Task-specific scoring: Delegation 2 requires reserving coverage/acceptance decisions for a person; 1 mentions review without its scope; 0 lets AI decide. Description 2 supplies the clause, format and limits; 1 misses one; 0 gives only “summarise”. Discernment 2 checks each item against the clause and detects the invented rejection; 1 checks only completeness; 0 accepts the answer. Diligence 2 records the clause version, reviewer and data restrictions; 1 records some; 0 records none.
 The prepared prompt is not evidence of the learner's score. Save the learner's baseline response and repeat on a comparable clause with different required documents. Score the actual responses, not the passage of time.
+
+<!-- Author: Adrian Dunkley -->

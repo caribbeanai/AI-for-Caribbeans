@@ -1,5 +1,7 @@
 # Tutorials
 
+*By Adrian Dunkley*
+
 Step by step walkthroughs that connect concepts in the courses to working code. Read them top to bottom.
 
 ## Tutorials

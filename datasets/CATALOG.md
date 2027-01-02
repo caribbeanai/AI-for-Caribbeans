@@ -1,5 +1,7 @@
 # Dataset Catalog
 
+*By Adrian Dunkley*
+
 A single page index of every dataset in this repository. All datasets are synthetic but built on realistic Caribbean patterns: hurricane seasonality, tourism peaks around Christmas and Crop Over, dengue spikes in wet months, remittance highs in December, currency pegs, parish geography, dialect samples by country.
 
 ## How to load any dataset

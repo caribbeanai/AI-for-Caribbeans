@@ -13,3 +13,5 @@ Teaching input: the hotel's approved practice sheet says breakfast is served 07:
 Minutes 0–5: write a reply without AI. Minutes 5–10: ask an approved tool to draft a reply using only the practice sheet. Minutes 10–15: check both answers against the two opening times. Minutes 15–20: rewrite the better answer in the hotel's tone and note one useful prompt improvement.
 Success check: no invented exception, both closing times correct, polite suggestion to ask reception about alternatives. A supervisor owns any actual guest response.
 Fallback: use the approved facilities sheet directly if the tool invents hours. Record time and errors from both drafts, without claiming a weekly trend or predicting whether the job will change.
+
+<!-- Author: Adrian Dunkley -->

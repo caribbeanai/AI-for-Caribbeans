@@ -1,5 +1,7 @@
 # Countries
 
+*By Adrian Dunkley*
+
 Profiles, facts, dialect notes, and tailored AI use cases.
 
 - [Antigua and Barbuda](antigua-and-barbuda/README.md)

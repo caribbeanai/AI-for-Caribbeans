@@ -1,5 +1,7 @@
 # AI use policy, starter template
 
+*By Adrian Dunkley*
+
 A short, sane policy any Caribbean business can adapt.
 
 ## 1. Scope

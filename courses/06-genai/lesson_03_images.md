@@ -1,5 +1,7 @@
 # Lesson 3, Image generation prompt patterns
 
+*By Adrian Dunkley*
+
 A good image prompt has six parts: subject, action, setting, mood, style, technical.
 
 ## Caribbean specific subjects that work

@@ -1,6 +1,8 @@
 # Bermuda
 
-Country profile for AI for Caribbeans.
+*By Adrian Dunkley*
+
+[Try the local AI Playbook exercise and check the country sources](https://github.com/caribbeanai/The-AI-Playbook/tree/main/countries/bermuda).
 
 ## Quick facts
 
@@ -23,7 +25,7 @@ A small sample of common phrases:
 - Da Rock -> Bermuda
 - Bie -> man, friend
 
-## Five facts you should know
+## Local background
 
 - Not in the Caribbean Sea, but culturally and politically often grouped with the Caribbean.
 - Major reinsurance hub.
@@ -41,5 +43,4 @@ datasets/atlantic_storms.csv.
 ## Try this
 
 Open one of the [applications](../../applications) and adapt it to Bermuda.
-A good starter: pick a tourism, climate, or finance project, swap the place names
-and exchange rates, and run it on local data you can collect in a week.
+Choose a tourism, climate or finance question. Check the source date, coverage, currency and units. Compare one local observation with the practice data and explain what you would need before using the result.

@@ -1,5 +1,7 @@
 # First edition review record
 
+*By Adrian Dunkley*
+
 This is an introductory textbook review. The checks concern the cited methods, the displayed examples, the laboratory fixtures and the rendered PDFs. They do not establish how a trained model performs across the region.
 
 | Check | Result |

@@ -1,6 +1,8 @@
 # Dominican Republic
 
-Country profile for AI for Caribbeans.
+*By Adrian Dunkley*
+
+[Try the local AI Playbook exercise and check the country sources](https://github.com/caribbeanai/The-AI-Playbook/tree/main/countries/dominican-republic).
 
 ## Quick facts
 
@@ -23,7 +25,7 @@ A small sample of common phrases:
 - Una vaina -> a thing
 - Concón -> the crispy rice at the bottom of the pot
 
-## Five facts you should know
+## Local background
 
 - Santo Domingo is the oldest continuously inhabited European founded city in the Americas.
 - The country has the largest economy in the Caribbean by GDP.
@@ -41,5 +43,4 @@ datasets/remittance_transactions.csv.
 ## Try this
 
 Open one of the [applications](../../applications) and adapt it to Dominican Republic.
-A good starter: pick a tourism, climate, or finance project, swap the place names
-and exchange rates, and run it on local data you can collect in a week.
+Choose a tourism, climate or finance question. Check the source date, coverage, currency and units. Compare one local observation with the practice data and explain what you would need before using the result.

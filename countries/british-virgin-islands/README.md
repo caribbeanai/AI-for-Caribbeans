@@ -1,6 +1,8 @@
 # British Virgin Islands
 
-Country profile for AI for Caribbeans.
+*By Adrian Dunkley*
+
+[Try the local AI Playbook exercise and check the country sources](https://github.com/caribbeanai/The-AI-Playbook/tree/main/countries/british-virgin-islands).
 
 ## Quick facts
 
@@ -23,7 +25,7 @@ A small sample of common phrases:
 - Bey -> friend
 - Yeah man -> agreement
 
-## Five facts you should know
+## Local background
 
 - About 60 islands and cays, 16 inhabited.
 - World class sailing destination, especially the Sir Francis Drake Channel.
@@ -41,5 +43,4 @@ Public AIS feeds.
 ## Try this
 
 Open one of the [applications](../../applications) and adapt it to British Virgin Islands.
-A good starter: pick a tourism, climate, or finance project, swap the place names
-and exchange rates, and run it on local data you can collect in a week.
+Choose a tourism, climate or finance question. Check the source date, coverage, currency and units. Compare one local observation with the practice data and explain what you would need before using the result.

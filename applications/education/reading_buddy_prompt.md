@@ -1,5 +1,7 @@
 # Reading buddy prompt
 
+*By Adrian Dunkley*
+
 For children learning to read at home with a parent.
 
 ```

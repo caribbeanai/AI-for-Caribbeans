@@ -1,5 +1,7 @@
 # Deep Learning: Scenarios
 
+*By Adrian Dunkley*
+
 ## Scenario 1: Coral reef health from snorkel photos
 
 **Setting:** Belize Barrier Reef and Tobago Cays. Tour operators collect daily photos.

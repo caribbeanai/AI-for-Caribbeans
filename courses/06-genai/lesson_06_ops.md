@@ -1,5 +1,7 @@
 # Lesson 6, Cost, latency, and reliability
 
+*By Adrian Dunkley*
+
 The boring parts that decide whether your product survives.
 
 ## Cost levers

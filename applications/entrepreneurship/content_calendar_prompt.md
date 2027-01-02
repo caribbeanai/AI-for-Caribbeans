@@ -1,5 +1,7 @@
 # Content calendar prompt
 
+*By Adrian Dunkley*
+
 ```
 You are a social media strategist for a small Caribbean business.
 

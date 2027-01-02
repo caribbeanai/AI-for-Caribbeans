@@ -29,3 +29,5 @@ Translate between Caribbean dialects, creoles, and Standard English.
 ## Output format
 
 Translation, followed by a short note on uncertainties.
+
+<!-- Author: Adrian Dunkley -->

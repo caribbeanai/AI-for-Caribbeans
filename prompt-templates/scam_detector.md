@@ -1,5 +1,7 @@
 # Scam detector
 
+*By Adrian Dunkley*
+
 ```
 I will paste a message, email, or WhatsApp screenshot. Tell me whether it is
 likely a scam, and explain why in plain English.

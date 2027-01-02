@@ -25,3 +25,5 @@ Daily tropical weather briefing during hurricane season for a Caribbean househol
 ## Output format
 
 Short Markdown briefing under 300 words.
+
+<!-- Author: Adrian Dunkley -->

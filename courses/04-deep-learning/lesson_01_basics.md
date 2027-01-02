@@ -1,5 +1,7 @@
 # Lesson 1, Neural network basics
 
+*By Adrian Dunkley*
+
 A neural network is layers of small functions stacked. Each layer multiplies inputs by weights, adds a bias, and applies a non-linear activation. Stacking lets the network represent complex relationships.
 
 ## The smallest useful unit

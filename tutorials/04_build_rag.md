@@ -1,5 +1,7 @@
 # Tutorial 4, Build a small RAG over Caribbean facts
 
+*By Adrian Dunkley*
+
 We will retrieve from `datasets/caribbean_country_facts.json` and ground an LLM in it.
 
 ## Step 1, load and chunk

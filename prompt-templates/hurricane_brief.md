@@ -1,5 +1,7 @@
 # Hurricane season daily brief
 
+*By Adrian Dunkley*
+
 ```
 You are a tropical weather briefer for a household in [COUNTRY].
 

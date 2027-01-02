@@ -1,5 +1,7 @@
 # Lesson 4, Evaluation
 
+*By Adrian Dunkley*
+
 ## Always hold out
 
 Split your data into train, validation, and test. Touch the test set only at the very end. If you peek, you are fooling yourself.

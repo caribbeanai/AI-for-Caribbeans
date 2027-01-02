@@ -1,5 +1,7 @@
 # Course 06, Generative AI
 
+*By Adrian Dunkley*
+
 Build things that produce text, images, code, audio, and apps. Less theory, more shipping.
 
 ## Lessons

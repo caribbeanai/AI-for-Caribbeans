@@ -1,6 +1,8 @@
 # United States Virgin Islands
 
-Country profile for AI for Caribbeans.
+*By Adrian Dunkley*
+
+[Try the local AI Playbook exercise and check the country sources](https://github.com/caribbeanai/The-AI-Playbook/tree/main/countries/united-states-virgin-islands).
 
 ## Quick facts
 
@@ -23,7 +25,7 @@ A small sample of common phrases:
 - Ja -> agreement
 - Cuz -> cousin or friend
 
-## Five facts you should know
+## Local background
 
 - Three main islands: Saint Thomas, Saint Croix, and Saint John.
 - Two thirds of Saint John is the Virgin Islands National Park.
@@ -41,5 +43,4 @@ datasets/atlantic_storms.csv.
 ## Try this
 
 Open one of the [applications](../../applications) and adapt it to United States Virgin Islands.
-A good starter: pick a tourism, climate, or finance project, swap the place names
-and exchange rates, and run it on local data you can collect in a week.
+Choose a tourism, climate or finance question. Check the source date, coverage, currency and units. Compare one local observation with the practice data and explain what you would need before using the result.

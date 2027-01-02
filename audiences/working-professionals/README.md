@@ -1,5 +1,7 @@
 # AI for Working Professionals
 
+*By Adrian Dunkley*
+
 You have a job. You have responsibilities. You do not have six months to study. This track gets you results in 30 days.
 
 ## The 30 day plan

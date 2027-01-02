@@ -1,5 +1,7 @@
 # Lesson 4, Voice and audio
 
+*By Adrian Dunkley*
+
 Voice products are underexplored in the Caribbean. Many users prefer voice notes to typed messages.
 
 ## Use cases

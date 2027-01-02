@@ -1,5 +1,7 @@
 # Prompt Templates
 
+*By Adrian Dunkley*
+
 Copy. Paste. Fill in the bracketed parts. Use with Claude, ChatGPT, Gemini, or any modern LLM.
 
 ## Index

@@ -25,3 +25,5 @@ Adapt any recipe to ingredients and units common in a target Caribbean country.
 ## Output format
 
 Markdown sections: Ingredients (with swaps), Method, Notes on flavour, Cost estimate.
+
+<!-- Author: Adrian Dunkley -->

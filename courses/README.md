@@ -1,5 +1,7 @@
 # Courses
 
+*By Adrian Dunkley*
+
 Six progressive courses. Each course has a README, lessons, code, and a Caribbean capstone.
 
 | Course | Level | Capstone |

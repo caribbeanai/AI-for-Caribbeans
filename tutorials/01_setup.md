@@ -1,5 +1,7 @@
 # Tutorial 1, Set up your environment
 
+*By Adrian Dunkley*
+
 You need Python and a code editor. If you have neither, follow this.
 
 ## On macOS

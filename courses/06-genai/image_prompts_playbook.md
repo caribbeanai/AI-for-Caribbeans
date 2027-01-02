@@ -1,5 +1,7 @@
 # Caribbean image prompts playbook
 
+*By Adrian Dunkley*
+
 Twelve prompts that produce strong Caribbean imagery. Drop into any image model.
 
 ## Tourism

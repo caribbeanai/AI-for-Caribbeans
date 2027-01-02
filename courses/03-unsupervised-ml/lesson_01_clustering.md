@@ -1,5 +1,7 @@
 # Lesson 1, Clustering
 
+*By Adrian Dunkley*
+
 Clustering groups points so that points in the same group are similar to each other and different from points in other groups.
 
 ## K-means

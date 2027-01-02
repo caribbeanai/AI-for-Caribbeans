@@ -1,18 +1,20 @@
-<p align="center">
-  <img src="assets/hero.svg" alt="AI for Caribbeans" width="100%"/>
-</p>
+<p align="center"><img src="assets/ai-for-caribbeans-cover.png" alt="AI for Caribbeans cover by Adrian Dunkley" width="310" /></p>
 
 # AI for Caribbeans
 
-<img src="assets/ai-for-caribbeans-cover.png" alt="AI for Caribbeans cover by Adrian Dunkley" width="360" />
+By [Adrian Dunkley](https://adriandunkley.net/)
 
-A practical learning repository that teaches Artificial Intelligence, Machine Learning, Large Language Models, and Generative AI through Caribbean examples. Every dataset, story, prompt, and project is rooted in our region. The goal is simple: give every Caribbean person, from a kid in Kingston to a retiree in Grenada, the tools to use AI for real life and real work.
+## Table of contents
 
-**Created by the AI Boss, Adrian Dunkley.**
+[Find your age group](#who-this-is-for) · [Six courses](#courses) · [Country profiles](countries/README.md) · [Prompt templates](prompt-templates/README.md) · [English and Spanish language model books](books/caribbean-llm-foundations/README.md)
 
-## Why this exists
+### [Two boxes or two dozen?](field-course/README.md)
 
-Most AI courses teach with examples from places that look nothing like home. Iris flowers, Boston housing, Titanic passengers. They work, but they do not speak to us. This repo flips that. We learn ML on hurricane data, predict yam yields, classify reggae versus soca, analyse remittance flows, and use LLMs that understand "wah gwaan" and "ah lyme".
+A stallholder in Saint Lucia has 36 mangoes, eight of them green. A buyer wants two dozen and no green ones. Work out what the seller can promise, then catch two mistakes an accuracy score can hide.
+
+[Worksheet](field-course/market-sheet.md) · [Notebook](field-course/practice.ipynb) · [Python](field-course/practice.py)
+
+Learn how artificial intelligence works with examples from Caribbean farms, classrooms and households. Compare forecasts, examine how a language model handles a local expression and check the answer before you use it.
 
 ## Who this is for
 
@@ -26,7 +28,7 @@ Most AI courses teach with examples from places that look nothing like home. Iri
 
 ## Courses
 
-Six full courses, each with notebooks, scripts, datasets, and Caribbean case studies.
+Start with the foundations or choose a course by task. Use the practice data to learn the method before working with local records.
 
 1. [Foundations of AI](courses/01-foundations/README.md). What AI is, what it is not, how it works under the hood.
 2. [Supervised Machine Learning](courses/02-supervised-ml/README.md). Predict rainfall in Saint Lucia, classify mangoes, forecast tourist arrivals.
@@ -37,7 +39,7 @@ Six full courses, each with notebooks, scripts, datasets, and Caribbean case stu
 
 ## Applications
 
-Real problems, real solutions. Each folder contains a working notebook or script.
+Each application includes code to explore a regional question. Treat the results as learning exercises.
 
 - [Climate Change](applications/climate-change/README.md). Hurricane intensity, sea level rise, coral bleaching.
 - [Personal Finance](applications/personal-finance/README.md). Budgeting in JMD, TTD, BBD, XCD, USD. Remittance optimisation.
@@ -60,7 +62,7 @@ Curated Caribbean datasets, including synthetic ones built from realistic region
 
 ## Prompt Templates
 
-Tested prompts for everyday tasks, written so a non technical user can copy, paste, and edit. See [prompt-templates/README.md](prompt-templates/README.md).
+Copy a prompt, remove private details and compare the result with a source you trust. See [prompt-templates/README.md](prompt-templates/README.md).
 
 ## Skills
 
@@ -68,7 +70,7 @@ Reusable Claude Code skills for common Caribbean workflows. See [skills/README.m
 
 ## Tutorials
 
-Step by step walkthroughs that connect concepts to code. See [tutorials/README.md](tutorials/README.md).
+Step-by-step exercises that connect concepts to code. See [tutorials/README.md](tutorials/README.md).
 
 ## How to use this repo
 
@@ -101,7 +103,7 @@ ai-for-caribbeans/
 ## Style and ethics
 
 - Plain English. We write the way people talk on the corner, in the office, and on the radio.
-- No hype. AI is a tool. We teach what it can do, what it cannot do, and where it fails.
+- Test a plausible mistake and record who can correct it.
 - Privacy first. We never put real personal data in this repo.
 - Open. Use this for school, work, business, or community projects.
 
@@ -112,3 +114,11 @@ MIT. See [LICENSE](LICENSE).
 ## Author
 
 Adrian Dunkley, the AI Boss. Founder, builder, and teacher. All content in this repository is authored by Adrian Dunkley.
+
+<p align="center">
+  <img src="assets/hero.svg" alt="AI for Caribbeans" width="100%"/>
+</p>
+
+## Citation and editions
+
+[Cite this book](CITATION.cff) · [Attribution and integrity checks](ATTRIBUTION.md) · [DUNKLEY book directory](https://github.com/caribbeanai/The-AI-Playbook/blob/main/BOOKS.md)

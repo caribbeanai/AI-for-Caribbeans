@@ -1,5 +1,7 @@
 # Foundations: Scenarios
 
+*By Adrian Dunkley*
+
 Six small scenarios. Each is a story, a question, and a one paragraph guide on how AI fits or does not fit. No coding required.
 
 ## Scenario 1: Granny's medicine cabinet, Saint Andrew, Jamaica

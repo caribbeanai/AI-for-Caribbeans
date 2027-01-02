@@ -1,5 +1,7 @@
 # Job targets
 
+*By Adrian Dunkley*
+
 A starter list of sectors and company types in the Caribbean that hire for data, ML, and AI roles. Verify each posting yourself, this list is a map not a guarantee.
 
 ## Sectors

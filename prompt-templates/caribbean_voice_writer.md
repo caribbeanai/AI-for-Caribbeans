@@ -1,5 +1,7 @@
 # Caribbean voice writer
 
+*By Adrian Dunkley*
+
 ```
 Write in a Caribbean voice.
 

@@ -1,5 +1,7 @@
 # Tutorial 3, Use an LLM from a Python script
 
+*By Adrian Dunkley*
+
 We will call Claude and OpenAI from Python.
 
 ## Step 1, install the SDKs

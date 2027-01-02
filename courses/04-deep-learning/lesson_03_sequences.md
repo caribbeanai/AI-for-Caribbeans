@@ -1,5 +1,7 @@
 # Lesson 3, Sequence models and RNNs
 
+*By Adrian Dunkley*
+
 Some data has order: time series, text, audio. Sequence models read it in order.
 
 ## Recurrent Neural Networks

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Author: Adrian Dunkley
 """Verify the numerical examples in chapters 1–6 (and addendum 7–8).
 
 Run: python3 book/checks/independent_examples.py [--book PATH] [--precision 40]

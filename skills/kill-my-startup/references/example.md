@@ -15,3 +15,5 @@ Proposed test: invite ten eligible existing customers through an approved channe
 Proposed decision rule: proceed to a small delivery pilot if at least three book and the shop can deliver the work at the stated cost. Change the offer if customers decline for a repeated reason. This threshold is a teaching choice for owner approval, not a proven benchmark.
 Contribution per booking: JMD 2,000 minus JMD 800 = JMD 1,200 before fixed costs. Three bookings would contribute JMD 3,600 before fixed costs. Check whether the JMD 800 already includes fees, labour and returns. No break-even claim is possible without fixed costs.
 Next check: record invitations, bookings, reasons for refusal and actual delivery cost after the proposed one-week test. No invitations have been sent.
+
+<!-- Author: Adrian Dunkley -->

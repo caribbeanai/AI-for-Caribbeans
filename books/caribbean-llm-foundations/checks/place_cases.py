@@ -1,3 +1,4 @@
+# Author: Adrian Dunkley
 """Build and validate source-bound lookup exercises for the place index."""
 from __future__ import annotations
 

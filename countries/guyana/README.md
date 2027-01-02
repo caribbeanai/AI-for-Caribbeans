@@ -1,6 +1,8 @@
 # Guyana
 
-Country profile for AI for Caribbeans.
+*By Adrian Dunkley*
+
+[Try the local AI Playbook exercise and check the country sources](https://github.com/caribbeanai/The-AI-Playbook/tree/main/countries/guyana).
 
 ## Quick facts
 
@@ -23,7 +25,7 @@ A small sample of common phrases:
 - Lemme see -> let me see
 - Yuh nah see -> don't you see
 
-## Five facts you should know
+## Local background
 
 - The only English speaking country in South America.
 - Kaieteur Falls is one of the world's most powerful waterfalls.
@@ -41,5 +43,4 @@ Public satellite data, NASA Earth observations.
 ## Try this
 
 Open one of the [applications](../../applications) and adapt it to Guyana.
-A good starter: pick a tourism, climate, or finance project, swap the place names
-and exchange rates, and run it on local data you can collect in a week.
+Choose a tourism, climate or finance question. Check the source date, coverage, currency and units. Compare one local observation with the practice data and explain what you would need before using the result.

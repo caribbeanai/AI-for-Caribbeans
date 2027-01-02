@@ -1,5 +1,7 @@
 # Unsupervised ML: Scenarios
 
+*By Adrian Dunkley*
+
 ## Scenario 1: A Trinidad supermarket chain wants better promotions
 
 **Business question:** Which customer groups exist, and what offer fits each?

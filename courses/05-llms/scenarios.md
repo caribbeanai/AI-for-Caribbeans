@@ -1,5 +1,7 @@
 # LLMs: Scenarios
 
+*By Adrian Dunkley*
+
 ## Scenario 1: Diaspora remittance support bot
 
 **User:** a Jamaican aunt in Brooklyn wants to send USD 500 home today.

@@ -1,5 +1,7 @@
 # Lesson 6, Evaluation and safety
 
+*By Adrian Dunkley*
+
 You cannot improve what you do not measure.
 
 ## Levels of evaluation

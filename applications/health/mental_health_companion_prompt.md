@@ -1,5 +1,7 @@
 # Mental health companion prompt
 
+*By Adrian Dunkley*
+
 This is a careful prompt. Mental health is sensitive. We aim for warmth, safety, and clear escalation paths.
 
 ```

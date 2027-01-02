@@ -1,5 +1,7 @@
 # Lesson 5, Transfer learning
 
+*By Adrian Dunkley*
+
 Almost no one trains a useful image, audio, or text model from scratch in 2026. You start with a model someone else trained on a giant dataset and adapt it.
 
 ## Strategy 1, feature extraction

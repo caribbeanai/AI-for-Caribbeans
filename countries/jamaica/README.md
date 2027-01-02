@@ -1,6 +1,8 @@
 # Jamaica
 
-Country profile for AI for Caribbeans.
+*By Adrian Dunkley*
+
+[Try the local AI Playbook exercise and check the country sources](https://github.com/caribbeanai/The-AI-Playbook/tree/main/countries/jamaica).
 
 ## Quick facts
 
@@ -23,12 +25,12 @@ A small sample of common phrases:
 - Wah yuh a seh? -> What are you saying?
 - Mi soon come -> I'll be there shortly
 
-## Five facts you should know
+## Local background
 
-- Home of Blue Mountain Coffee, one of the world's most expensive coffees.
+- Jamaica produces Blue Mountain Coffee.
 - Usain Bolt, the fastest man in history, is Jamaican.
 - Maroons in Accompong and Moore Town fought the British to a treaty in 1739.
-- Jamaica was the first country in the western world to build a railway, in 1845.
+- [Jamaica’s first railway opened in 1845](https://nlj.gov.jm/history-notes-jamaica/).
 
 ## AI use case tailored to Jamaica
 
@@ -41,5 +43,4 @@ datasets/saint_lucia_rainfall.csv (rainfall patterns adaptable), local STATIN bu
 ## Try this
 
 Open one of the [applications](../../applications) and adapt it to Jamaica.
-A good starter: pick a tourism, climate, or finance project, swap the place names
-and exchange rates, and run it on local data you can collect in a week.
+Choose a tourism, climate or finance question. Check the source date, coverage, currency and units. Compare one local observation with the practice data and explain what you would need before using the result.

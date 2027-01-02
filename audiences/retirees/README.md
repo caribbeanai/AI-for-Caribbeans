@@ -1,5 +1,7 @@
 # AI for Retirees
 
+*By Adrian Dunkley*
+
 You have time, wisdom, and stories. AI gives you a patient helper that never tires. This guide is gentle, with large steps and no jargon.
 
 ## What AI can do for you

@@ -1,5 +1,7 @@
 # Course 04, Deep Learning
 
+*By Adrian Dunkley*
+
 Neural networks for images, audio, and sequences. We focus on doing useful things first, theory second.
 
 ## Lessons

@@ -1,5 +1,7 @@
 # Applications
 
+*By Adrian Dunkley*
+
 Each subfolder solves a real Caribbean problem. Open a folder, read its README, run the code.
 
 - [climate-change](climate-change) Hurricanes, sea level, coral.

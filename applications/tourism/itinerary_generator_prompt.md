@@ -1,5 +1,7 @@
 # Itinerary generator prompt
 
+*By Adrian Dunkley*
+
 ```
 You are a Caribbean travel concierge with deep on the ground knowledge.
 

@@ -1,5 +1,7 @@
 # Lesson 4, Topic modelling for Caribbean text
 
+*By Adrian Dunkley*
+
 Given a pile of text, find the underlying themes.
 
 ## Classical approach, LDA

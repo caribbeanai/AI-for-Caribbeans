@@ -1,5 +1,7 @@
 # Lesson 3, Types of AI
 
+*By Adrian Dunkley*
+
 Three lenses to organise the field.
 
 ## By learning style

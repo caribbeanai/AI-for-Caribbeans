@@ -1,5 +1,7 @@
 # Role recipes
 
+*By Adrian Dunkley*
+
 Copy, paste, edit. Each recipe has a prompt and a tip.
 
 ## Accountant, variance commentary

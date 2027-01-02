@@ -1,5 +1,7 @@
 # Lesson 2, Prompting that works
 
+*By Adrian Dunkley*
+
 A good prompt has six parts.
 
 1. **Role.** Who the model is. "You are a senior Trinidadian financial advisor."

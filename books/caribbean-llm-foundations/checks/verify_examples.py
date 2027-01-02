@@ -1,3 +1,4 @@
+# Author: Adrian Dunkley
 """Offline learner examples for the patty shop, ferry and observations."""
 from __future__ import annotations
 

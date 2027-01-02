@@ -1,5 +1,7 @@
 # Education
 
+*By Adrian Dunkley*
+
 The CSEC and CAPE exams shape young Caribbean lives. AI gives a one to one tutor to every student who has a phone.
 
 ## Projects

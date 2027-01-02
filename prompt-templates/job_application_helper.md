@@ -1,5 +1,7 @@
 # Job application helper
 
+*By Adrian Dunkley*
+
 ```
 You are helping me apply for a job.
 

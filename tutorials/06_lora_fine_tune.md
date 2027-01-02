@@ -1,5 +1,7 @@
 # Tutorial 6, Fine tune an open weight model with LoRA
 
+*By Adrian Dunkley*
+
 A practical recipe. Skip this if prompting plus RAG works for your problem.
 
 ## What you need

@@ -1,5 +1,7 @@
 # Lesson 1, Regression
 
+*By Adrian Dunkley*
+
 Regression predicts a number. House price, rainfall, GDP, hotel occupancy.
 
 ## The simplest model, linear regression

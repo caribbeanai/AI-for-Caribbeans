@@ -1,5 +1,7 @@
 # Carnival planner
 
+*By Adrian Dunkley*
+
 ```
 Plan a Carnival weekend for me.
 

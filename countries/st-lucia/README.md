@@ -1,6 +1,8 @@
 # Saint Lucia
 
-Country profile for AI for Caribbeans.
+*By Adrian Dunkley*
+
+[Try the local AI Playbook exercise and check the country sources](https://github.com/caribbeanai/The-AI-Playbook/tree/main/countries/saint-lucia).
 
 ## Quick facts
 
@@ -23,7 +25,7 @@ A small sample of common phrases:
 - Annou alé -> Let's go
 - Sé bon -> It's good
 
-## Five facts you should know
+## Local background
 
 - Home to the Pitons, a UNESCO World Heritage Site.
 - Two Nobel laureates from one island: Sir Arthur Lewis and Derek Walcott.
@@ -41,5 +43,4 @@ datasets/saint_lucia_rainfall.csv.
 ## Try this
 
 Open one of the [applications](../../applications) and adapt it to Saint Lucia.
-A good starter: pick a tourism, climate, or finance project, swap the place names
-and exchange rates, and run it on local data you can collect in a week.
+Choose a tourism, climate or finance question. Check the source date, coverage, currency and units. Compare one local observation with the practice data and explain what you would need before using the result.

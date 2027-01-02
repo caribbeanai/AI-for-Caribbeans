@@ -1,5 +1,7 @@
 # Disaster Preparedness
 
+*By Adrian Dunkley*
+
 Hurricanes, earthquakes, floods, volcanic activity. The Caribbean lives with these. AI helps with prediction, routing, and damage assessment, but the foundations are still people, plans, and supplies.
 
 ## Projects

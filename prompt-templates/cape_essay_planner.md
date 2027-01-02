@@ -1,5 +1,7 @@
 # CAPE essay planner
 
+*By Adrian Dunkley*
+
 ```
 You are a CAPE [SUBJECT] tutor. Help me plan an essay.
 

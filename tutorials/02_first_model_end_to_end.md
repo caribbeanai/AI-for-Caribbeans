@@ -1,5 +1,7 @@
 # Tutorial 2, Build your first model end to end
 
+*By Adrian Dunkley*
+
 Predict Saint Lucia rainfall. We will go through the steps a real data scientist takes.
 
 ## Step 1, look at the data

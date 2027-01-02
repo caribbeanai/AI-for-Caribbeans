@@ -1,5 +1,7 @@
 # Lesson 5, Tree based models
 
+*By Adrian Dunkley*
+
 For tabular data with mixed types and missing values, gradient boosted trees usually win. They handle non-linear relationships, do not need scaling, and produce strong baselines fast.
 
 ## Decision tree, the building block

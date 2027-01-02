@@ -15,3 +15,5 @@ Priority 1: sales lead identifies the buyer segment and proposes five interviews
 Priority 2: operations lead obtains a quote for the specified product, shipment size and route, and checks requirements with the relevant Barbados authority. Track costs in their original currencies. Do not convert TTD to BBD without a dated rate and fee assumptions.
 Priority 3: founder compares evidence against a proposed minimum margin and trial-order threshold before approving travel or further spending. The founder must set these thresholds.
 Review: after the first evidence round, choose a trial, revise the offer or stop. The budget is a ceiling for planning, not permission to spend it.
+
+<!-- Author: Adrian Dunkley -->

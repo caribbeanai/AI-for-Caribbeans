@@ -1,5 +1,7 @@
 # Lesson 2, Building a small AI product
 
+*By Adrian Dunkley*
+
 A weekend product. The shortest path from idea to a paying user.
 
 ## Pick a wedge

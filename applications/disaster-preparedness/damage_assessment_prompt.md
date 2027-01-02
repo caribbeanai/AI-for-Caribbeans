@@ -1,5 +1,7 @@
 # Damage assessment prompt
 
+*By Adrian Dunkley*
+
 For use with a multimodal LLM that can read images.
 
 ```

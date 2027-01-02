@@ -1,3 +1,4 @@
+# Author: Adrian Dunkley
 from pathlib import Path
 from place_cases import indexed_places
 

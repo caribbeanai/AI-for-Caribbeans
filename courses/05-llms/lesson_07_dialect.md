@@ -1,5 +1,7 @@
 # Lesson 7, Dialect, code switching, and Caribbean language
 
+*By Adrian Dunkley*
+
 Our region is multilingual at the level of every street corner. A real product must handle this.
 
 ## The languages and dialects
