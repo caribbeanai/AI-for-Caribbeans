@@ -2,7 +2,7 @@
 
 *By Adrian Dunkley*
 
-The CSEC and CAPE exams shape young Caribbean lives. AI gives a one to one tutor to every student who has a phone.
+Ask two pupils to solve the same practice question. Then show an assistant’s answer with one unit missing. Can the pupils find the error and explain what the unit changes? Try the [school rain gauge lesson](https://github.com/adriandunkley/AI-High-School-Curriculum/tree/main/field-course) on paper.
 
 ## Projects
 
@@ -15,7 +15,7 @@ The CSEC and CAPE exams shape young Caribbean lives. AI gives a one to one tutor
 1. Start with one teacher, one class, one subject, one term.
 2. Use AI for: lesson plans, rubrics, practice questions, parent letters.
 3. Do not use AI for: marking that affects grades without teacher review, public judgements about students.
-4. Teach students to use AI honestly. The cheating debate is a teaching opportunity.
+4. Have students mark where they used help, explain a correction and solve a fresh example alone.
 
 ## Caribbean curriculum touchpoints
 
@@ -27,4 +27,4 @@ The CSEC and CAPE exams shape young Caribbean lives. AI gives a one to one tutor
 - CAPE Caribbean Studies
 - CAPE Information Technology
 
-A starter prompt library for each of these is in [prompt-templates](../../prompt-templates).
+Adapt the [CSEC explainer](../../prompt-templates/csec_explainer.md) or the [CAPE essay planner](../../prompt-templates/cape_essay_planner.md) to one topic your class has studied.

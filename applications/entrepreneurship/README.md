@@ -2,7 +2,7 @@
 
 *By Adrian Dunkley*
 
-For the small business owner, the solo founder, the side hustler. AI is leverage. One person can now do the work of a team.
+A client wants twelve product listings by Friday. How much should you charge if half the items need a second draft? Start with the price calculator below. Compare the answer with [the worked catalogue order](https://github.com/adriandunkley/The-One-Person-AI-Business/tree/main/field-course).
 
 ## Projects
 
@@ -12,10 +12,10 @@ For the small business owner, the solo founder, the side hustler. AI is leverage
 
 ## Where to apply AI in your business this week
 
-1. Customer support replies. Save two hours a day.
-2. Social media content. One month of posts in one hour.
+1. Time five customer replies. Repeat with draft assistance and count every minute spent checking prices, stock and delivery.
+2. Draft a month of posts from your offer sheet. Mark dates or discounts that need approval.
 3. Inventory and price tracking. Automate the spreadsheet you already maintain.
-4. Lead qualification. Build a small form plus AI scoring.
+4. Test a short enquiry form. Compare the suggested follow-up order with the cases you chose by hand.
 5. Quotes and invoices. Generate first drafts from a brief.
 
 ## Common founder mistakes

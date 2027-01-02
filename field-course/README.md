@@ -4,7 +4,7 @@ By Adrian Dunkley · [AI for Caribbeans](../README.md)
 
 The stallholder has set aside two boxes of mangoes. Your cousin gets a voice note asking for two dozen. The assistant writes “two boxes confirmed”. You have a correct number and the wrong unit. The sale can still go wrong.
 
-This short course follows one invented Saturday order in Saint Lucia. You can use paper, the [practice notebook](practice.ipynb) or the [Python script](practice.py). Try each exercise before looking at the worked answer. For the script, use Python 3.10 or later and run `python3 field-course/practice.py` from the repository root. For the script, use Python 3.10 or later and run `python3 field-course/practice.py` from the repository root. For the script, use Python 3.10 or later and run `python3 field-course/practice.py` from the repository root. For the script, use Python 3.10 or later and run `python3 field-course/practice.py` from the repository root. For the script, use Python 3.10 or later and run `python3 field-course/practice.py` from the repository root. No model account or customer data is required.
+This short course follows one invented Saturday order in Saint Lucia. You can use paper, the [practice notebook](practice.ipynb) or the [Python script](practice.py). Try each exercise before looking at the worked answer. For the script, use Python 3.10 or later and run `python3 field-course/practice.py` from the repository root. No model account or customer data is required.
 
 ## Contents
 

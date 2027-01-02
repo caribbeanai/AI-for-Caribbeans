@@ -6,6 +6,9 @@ Author: Adrian Dunkley
 
 
 def months_to_goal(goal: float, monthly: float, annual_rate: float = 0.04) -> int:
+    """Return -1 if a positive goal cannot be reached within 600 months."""
+    if goal <= 0:
+        return 0
     if monthly <= 0:
         return -1
     r = annual_rate / 12
@@ -14,7 +17,7 @@ def months_to_goal(goal: float, monthly: float, annual_rate: float = 0.04) -> in
     while balance < goal and months < 600:
         balance = balance * (1 + r) + monthly
         months += 1
-    return months
+    return months if balance >= goal else -1
 
 
 if __name__ == "__main__":
@@ -26,5 +29,8 @@ if __name__ == "__main__":
     ]
     for label, goal, monthly, rate in scenarios:
         m = months_to_goal(goal, monthly, rate)
+        if m < 0:
+            print(f"{label}: goal not reached within 600 months")
+            continue
         years = m / 12
         print(f"{label}\n  Goal: {goal:,.0f}  Monthly: {monthly:,.0f}  Rate: {rate*100:.1f}%  Time: {m} months (~{years:.1f} years)\n")

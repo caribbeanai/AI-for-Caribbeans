@@ -2,7 +2,7 @@
 
 *By Adrian Dunkley*
 
-You are at the stage where AI can change the trajectory of your career and your money. This track is direct, no fluff.
+What could you show an employer or a paying customer by Friday? Pick one track. The time and income targets are practice goals.
 
 ## Three tracks, pick one
 
@@ -28,7 +28,7 @@ Goal: become the AI go to person at work in 90 days.
 
 Goal: $500 USD per month in side income inside six months.
 
-Ideas that work in our region:
+Ideas to test with a potential customer
 - AI powered tutoring for CSEC and CAPE, charge per hour or per week.
 - Local SEO and content for hotels and tour operators.
 - Resume rewriting service for diaspora applicants.
@@ -42,15 +42,16 @@ See [side_hustle_playbook.md](side_hustle_playbook.md).
 - Python, pandas, scikit-learn
 - One LLM API, Claude or OpenAI
 - Git and GitHub
-- One cloud, AWS or Google Cloud, free tier is enough to learn
+- One cloud service, if the project needs it. Check the current charges before you deploy.
 - One deployment tool, Streamlit, Vercel, or Render
 
 ## Money math
 
-Earning USD while spending in JMD, TTD, BBD, or XCD is leverage. One small AI side gig at $500 USD per month is roughly:
+Try a US$500 invoice using these invented classroom rates. Multiply 500 by 156, 6.8, 2 or 2.7 respectively. These examples exclude fees and are unsuitable for quoting today’s rates.
+
 - JMD 78,000 in Jamaica
 - TTD 3,400 in Trinidad and Tobago
 - BBD 1,000 in Barbados
 - XCD 1,350 in the OECS
 
-Open the notebook at [applications/personal-finance](../../applications/personal-finance) and plug in your real numbers.
+Use the [practice scripts](../../applications/personal-finance) to compare two fee structures. Record the currency, date and fees on any real quote. Keep account details out of the exercise.

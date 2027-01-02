@@ -6,6 +6,7 @@ Author: Adrian Dunkley
 """
 
 from dataclasses import dataclass
+from math import isfinite
 
 
 @dataclass
@@ -26,7 +27,19 @@ CHANNELS = [
 
 
 def cost(amount_usd: float, mid_rate: float, channel: Channel) -> dict:
-    received_local = amount_usd * mid_rate * channel.rate_vs_mid - channel.fixed_fee_usd * mid_rate
+    """Deduct both practice fees from the budget, then convert the remainder."""
+    values = (amount_usd, mid_rate, channel.fixed_fee_usd,
+              channel.percent_fee, channel.rate_vs_mid)
+    if not all(isfinite(x) for x in values):
+        raise ValueError("Use finite numbers")
+    if amount_usd <= 0 or mid_rate <= 0 or channel.rate_vs_mid <= 0:
+        raise ValueError("Use a positive budget and exchange rates")
+    if channel.fixed_fee_usd < 0 or not 0 <= channel.percent_fee < 1:
+        raise ValueError("Check fees. Enter one per cent as 0.01")
+    fees = channel.fixed_fee_usd + amount_usd * channel.percent_fee
+    if fees >= amount_usd:
+        raise ValueError("The fees leave nothing to transfer")
+    received_local = (amount_usd - fees) * mid_rate * channel.rate_vs_mid
     effective_fee_usd = amount_usd - received_local / mid_rate
     return {
         "channel": channel.name,
@@ -36,6 +49,7 @@ def cost(amount_usd: float, mid_rate: float, channel: Channel) -> dict:
 
 
 def main():
+    print("Teaching example only. All fees and exchange rates are invented.")
     amount_usd = 500
     jmd_mid = 156.0
     print(f"Sending USD {amount_usd} at mid rate {jmd_mid} JMD/USD\n")

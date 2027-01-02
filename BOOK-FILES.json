@@ -74,7 +74,7 @@
     },
     "applications/education/README.md": {
       "book_author": "Adrian Dunkley",
-      "sha256": "0c56d37f7b63c306b6b17a1367a85518f0bf2402a87e43275e5d03f7e0590c09"
+      "sha256": "ec3995cddfa19fadb5f90a22718c0ad26cac9e0a1e740e2775145c2991bce5e2"
     },
     "applications/education/csec_question_generator.py": {
       "book_author": "Adrian Dunkley",
@@ -90,7 +90,7 @@
     },
     "applications/entrepreneurship/README.md": {
       "book_author": "Adrian Dunkley",
-      "sha256": "cccc5c1d08bd1852c349ad6f98f584efef3c57dade0c94303cf9a4d40dd6b7c2"
+      "sha256": "d6341fd950a561e419bbc47dbf18de04d408fcf80fdc3e18d0cd941309cd5085"
     },
     "applications/entrepreneurship/content_calendar_prompt.md": {
       "book_author": "Adrian Dunkley",
@@ -122,19 +122,19 @@
     },
     "applications/personal-finance/README.md": {
       "book_author": "Adrian Dunkley",
-      "sha256": "19e46fc734c6cc95e0d656bb6351c9074ba01b4afad0fdb9641834258dfca359"
+      "sha256": "8e076a5acd60bf5d4fbd4e0041c8dfdb6874a1bef92846c3c02d4ac7a2916620"
     },
     "applications/personal-finance/budget_assistant.py": {
       "book_author": "Adrian Dunkley",
-      "git_blob": "91f0a02609799f011da57a71cb2c1521af461526"
+      "sha256": "c9be3c3b32f4233455ec0afae976051b2d65d1a825d15827c5dedd18f560bf2c"
     },
     "applications/personal-finance/remittance_optimiser.py": {
       "book_author": "Adrian Dunkley",
-      "git_blob": "d5588c5b571ffeab94cad62527458cacdfa3ee6b"
+      "sha256": "66ca5543cc84ba8ce42f6f52aba4451c75eeb156588cd26358c042040e76e83f"
     },
     "applications/personal-finance/savings_goal_simulator.py": {
       "book_author": "Adrian Dunkley",
-      "git_blob": "4e36f9a7a9f406c37b26c4b14a21c6daccc56bbd"
+      "sha256": "f2af9bd9324e42447bc629243f29aa9229747647b4569d86f38b2f5ffbb1da57"
     },
     "applications/tourism/README.md": {
       "book_author": "Adrian Dunkley",
@@ -214,7 +214,7 @@
     },
     "audiences/young-adults/README.md": {
       "book_author": "Adrian Dunkley",
-      "sha256": "83c84ea4fa548eb138c6c1c2287172c32f86b103be9547fc576dfada26568041"
+      "sha256": "75881af6b7849f8dd9a070dfeccf0d635a720e52d54675d87ef16cc717154bd0"
     },
     "audiences/young-adults/job_targets.md": {
       "book_author": "Adrian Dunkley",
@@ -746,7 +746,7 @@
     },
     "courses/06-genai/lesson_05_code.md": {
       "book_author": "Adrian Dunkley",
-      "sha256": "e2edaed65e5d12bc4994aac3da311d5ccfd29dbf6e1b6bfe8eca51c6351f7c1b"
+      "sha256": "4ea2d51033e05879c428ce9258ff0cf1eedbd749ecbecaaf04d113aebb184ed5"
     },
     "courses/06-genai/lesson_06_ops.md": {
       "book_author": "Adrian Dunkley",
@@ -1068,9 +1068,13 @@
       "book_author": "Adrian Dunkley",
       "sha256": "69da8470a049c498246c2053fe3657d48a9b2850e2be7dee1b16b6053d70ed70"
     },
+    "applications/personal-finance/test_examples.py": {
+      "book_author": "Adrian Dunkley",
+      "sha256": "b4c6dbc8998476287cdbf552be7ad60c4524d84b8f8abd61f189a4411d4629cc"
+    },
     "field-course/README.md": {
       "book_author": "Adrian Dunkley",
-      "sha256": "ff1cbd469a6c26bb36c6f3f637328c1a0ad277186b54b0f5f7841346c8461810"
+      "sha256": "b23da99fee02e174986f88f4847bee0097f856d90da0008377edb635322580f8"
     },
     "field-course/decision.svg": {
       "book_author": "Adrian Dunkley",

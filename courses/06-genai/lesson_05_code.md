@@ -2,7 +2,7 @@
 
 *By Adrian Dunkley*
 
-If you write code, AI coding tools change the shape of your day.
+A shop offers free delivery on orders of J$5,000 or more. The generated code uses `>`. Write the test that catches the mistake before the first customer calls.
 
 ## Three modes
 
@@ -19,4 +19,4 @@ If you write code, AI coding tools change the shape of your day.
 
 ## Caribbean caution
 
-If you are remote and billing in USD, leverage these tools. They multiply you. But never paste client confidential code into a personal account. Use enterprise accounts or self host.
+Use an approved workspace for client code. Keep it out of personal accounts. To test a suggestion without client data, use the [delivery example](https://github.com/adriandunkley/AI-Textbooks/blob/main/delivery.py). Check the fee below, at and above J$5,000. A strict greater-than comparison fails at exactly J$5,000.

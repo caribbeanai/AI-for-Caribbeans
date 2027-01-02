@@ -9,8 +9,8 @@ from dataclasses import dataclass
 
 RULES = {
     "food": ["supermarket", "hi-lo", "massy", "loshusan", "pricesmart", "shoppers fair", "kfc", "juici", "popeyes"],
-    "transport": ["jpsco", "uber", "jus drive", "taxi", "gas", "petrojam", "rubis", "esso", "shell"],
-    "utilities": ["jps", "nwc", "flow", "digicel", "lime", "lucelec", "wasa"],
+    "transport": ["uber", "jus drive", "taxi", "gas", "petrojam", "rubis", "esso", "shell"],
+    "utilities": ["jps", "jpsco", "nwc", "flow", "digicel", "lime", "lucelec", "wasa"],
     "housing": ["rent", "mortgage", "ncb mortgage"],
     "entertainment": ["netflix", "spotify", "cinema", "palace amusement"],
     "health": ["pharmacy", "fontana", "andrew's", "drug store", "doctor"],
@@ -35,7 +35,12 @@ def categorise(t: Txn) -> str:
 
 def summary(transactions):
     totals = {}
+    currency = None
     for t in transactions:
+        unit = t.currency.strip().upper()
+        if not unit or (currency is not None and currency != unit):
+            raise ValueError("Use one named currency per summary")
+        currency = unit
         cat = categorise(t)
         totals[cat] = totals.get(cat, 0) + t.amount
     return totals
